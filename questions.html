@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ALL-IN TV – Questions fréquentes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================
+   HEADER ALL-IN TV
+   IDENTIQUE AU GUIDE D'INSTALLATION
+========================================= */
+
+header.nav {
+  position:relative;
+  z-index:100;
+  width:100%;
+  height:64px !important;
+  min-height:64px !important;
+  padding:0 !important;
+  background:linear-gradient(180deg,#03101f,#030c18);
+  border-bottom:1px solid rgba(40,123,255,.15);
+  box-sizing:border-box;
+}
+
+header.nav .nav-in {
+  width:100%;
+  max-width:1200px;
+  height:64px !important;
+  min-height:64px !important;
+  margin:0 auto;
+  padding:0 18px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px;
+  box-sizing:border-box;
+}
+
+header.nav .logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  height:48px;
+  line-height:0;
+}
+
+header.nav .nav-logo {
+  display:block;
+  width:145px !important;
+  height:48px !important;
+  object-fit:contain;
+  object-position:left center;
+}
+
+header.nav .links {
+  display:flex !important;
+  flex:1;
+  height:64px !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:22px !important;
+}
+
+header.nav .links a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  color:#d7deea;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+
+header.nav .links a:hover {
+  color:#ffffff;
+}
+
+header.nav .links a.on {
+  color:#ffffff;
+}
+
+header.nav .links a.on::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:3px;
+  border-radius:10px;
+  background:#287BFF;
+  box-shadow:0 0 10px rgba(40,123,255,.55);
+}
+
+header.nav .links a.account-link {
+  color:#65A9FF;
+  font-weight:700;
+}
+
+header.nav .links a.btn-accent {
+  width:92px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border-radius:9px;
+  background:linear-gradient(180deg,#3f93ff,#287bff);
+  color:#ffffff;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid rgba(120,180,255,.45);
+  box-shadow:0 8px 18px rgba(40,123,255,.20);
+  box-sizing:border-box;
+}
+
+header.nav .links a.btn-accent:hover {
+  background:linear-gradient(180deg,#5aa4ff,#3489ff);
+  transform:translateY(-1px);
+}
+
+/* =========================================
+   QUESTIONS FREQUENTES
+========================================= */
+
+.faq {
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.faq details {
+  margin-bottom:14px;
+  padding:20px 22px;
+  border:1px solid rgba(69,132,205,.35);
+  border-radius:14px;
+  background:linear-gradient(145deg,#0c1d36,#071326);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+
+.faq details:hover {
+  border-color:#287BFF;
+  box-shadow:0 5px 20px rgba(40,123,255,.10);
+}
+
+.faq summary {
+  position:relative;
+  cursor:pointer;
+  color:#ffffff;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.6;
+  list-style:none;
+  padding-right:30px;
+}
+
+.faq summary::-webkit-details-marker {
+  display:none;
+}
+
+.faq summary::after {
+  content:"+";
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  color:#65A9FF;
+  font-size:23px;
+  font-weight:500;
+}
+
+.faq details[open] summary::after {
+  content:"−";
+}
+
+.faq details p {
+  margin:16px 0 0;
+  padding-top:15px;
+  border-top:1px solid rgba(112,153,201,.18);
+  color:#a3b5ce;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:700px) {
+
+  header.nav {
+    height:auto !important;
+    min-height:64px !important;
+  }
+
+  header.nav .nav-in {
+    height:auto !important;
+    min-height:64px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    gap:5px;
+    padding:5px 12px 9px !important;
+  }
+
+  header.nav .logo {
+    height:42px;
+  }
+
+  header.nav .nav-logo {
+    width:135px !important;
+    height:42px !important;
+  }
+
+  header.nav .links {
+    width:100%;
+    height:auto !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    gap:4px 13px !important;
+  }
+
+  header.nav .links a {
+    height:30px;
+    font-size:11px;
+  }
+
+  header.nav .links a.on::after {
+    height:2px;
+  }
+
+  header.nav .links a.btn-accent {
+    width:82px;
+    height:32px;
+    min-height:32px;
+  }
+
+  .page-head {
+    padding-top:40px;
+  }
+
+  .faq details {
+    padding:17px;
+  }
+
+}
+
+/* CENTRER LE TITRE DE LA PAGE QUESTIONS */
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-head .pill {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-head h1 {
+  width: 100%;
+  text-align: center;
+  color: #FFFFFF !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-head .lead {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+  color: #FFFFFF !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===================================
+     NAVIGATION
+=================================== -->
+
+<header class="nav">
+
+  <div class="wrap nav-in">
+
+    <a href="index.html" class="logo" aria-label="ALL-IN TV">
+
+      <img
+        src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+        alt="ALL-IN TV"
+        class="nav-logo"
+      >
+
+    </a>
+
+    <nav class="links">
+
+      <a href="index.html">
+        Forfaits
+      </a>
+
+      <a href="comparatif.html">
+        Comparatif
+      </a>
+
+      <a href="guide-installation.html">
+        Guide d’installation
+      </a>
+
+      <a href="questions.html" class="on">
+        Questions
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
+      <a href="mon-compte.html" class="account-link">
+        Mon compte
+      </a>
+
+      <a href="index.html#forfaits" class="btn btn-accent">
+        S’abonner
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- ===================================
+     CONTENU PRINCIPAL
+=================================== -->
+
+<main class="wrap">
+
+  <div class="page-head">
+
+    <div class="pill">QUESTIONS</div>
+
+    <h1>Questions fréquentes</h1>
+
+    <p class="lead">
+      Vous ne trouvez pas votre réponse ?
+      <a href="contact.html" class="accent">
+        Écrivez-nous.
+      </a>
+    </p>
+
+  </div>
+
+
+  <!-- QUESTIONS FRÉQUENTES -->
+
+  <section class="sec">
+
+    <div class="faq">
+
+      <!-- QUESTION 1 -->
+
+      <details>
+
+        <summary>
+          Question 1 : comment fonctionne l’essai gratuit ?
+        </summary>
+
+        <p>
+
+Notre essai gratuit vous permet de découvrir ALL-IN TV pendant 24 heures, sans frais et sans aucun engagement.
+
+Voici comment procéder :
+
+1. **Contactez-nous sur WhatsApp** pour demander votre essai gratuit.
+2. **Recevez vos identifiants de connexion** ainsi que les instructions d’installation.
+3. **Installez l’application compatible** sur votre appareil (Smart TV, Android TV, Fire TV, etc.).
+4. **Profitez de 24 heures d’accès complet** pour découvrir nos chaînes et nos contenus.
+
+**À savoir :**
+- 100 % gratuit.
+- Aucune carte bancaire demandée.
+- Aucun engagement ni obligation d’achat.
+- Un seul essai gratuit par foyer.
+- Essai valable sur un seul appareil.
+
+À vous de tester et de vous faire votre propre avis !]
+        </p>
+
+      </details>
+
+
+      <!-- QUESTION 2 -->
+
+      <details>
+
+        <summary>
+          Question 2 : comment renouveler mon forfait ?
+        </summary>
+
+        <p>
+
+Le renouvellement de votre forfait ALL-IN TV est simple et rapide !
+
+1. **Contactez-nous sur WhatsApp** avant la date d'expiration de votre abonnement.
+2. **Indiquez-nous votre souhait de renouveler** ainsi que la durée souhaitée (3, 7 ou 14 mois).
+3. **Effectuez le paiement** selon les instructions qui vous seront communiquées.
+4. **Votre abonnement sera renouvelé** afin que vous puissiez continuer à profiter de votre service sans interruption.
+
+Vous pouvez également nous contacter à tout moment pour obtenir de l'aide concernant votre renouvellement.
+
+**Pensez à renouveler avant l'expiration de votre forfait pour éviter toute interruption de service !**
+        </p>
+
+      </details>
+
+
+      <!-- QUESTION 3 -->
+
+      <details>
+
+        <summary>
+          Question 3 : quels modes de paiement acceptez-vous ?
+        </summary>
+
+        <p>
+
+Pour régler votre abonnement ALL-IN TV, nous proposons un paiement simple et sécurisé par **virement Interac**.
+
+Voici comment procéder :
+
+1. Choisissez le forfait qui vous convient.
+2. Contactez-nous pour recevoir les instructions de paiement.
+3. Effectuez votre virement Interac en suivant les informations fournies.
+4. Une fois le paiement confirmé, vos identifiants ou le renouvellement de votre abonnement vous seront communiqués.
+
+Pour toute question concernant le paiement, notre équipe reste disponible sur WhatsApp.
+
+**Aucun paiement automatique ni prélèvement récurrent : vous gardez le contrôle de votre abonnement !**
+        </p>
+
+      </details>
+
+
+      <!-- QUESTION 4 -->
+
+      <details>
+
+        <summary>
+          [Question 4 : puis-je être remboursé ?]
+        </summary>
+
+        <p>
+
+Chez **ALL-IN TV**, nous souhaitons que chaque client puisse découvrir notre service avant de s'abonner.
+
+C'est pourquoi nous proposons un **essai gratuit de 24 heures**, qui vous permet de tester le service avant tout achat.
+
+**Conditions de remboursement :**
+
+- L'essai gratuit vous permet de vérifier que le service répond à vos attentes.
+- Une fois le paiement effectué et l'abonnement activé, aucun remboursement ne sera accordé.
+- Nous vous recommandons de profiter de l'essai gratuit avant de choisir votre forfait.
+
+**Besoin d'aide ?**
+
+Notre équipe reste disponible pour répondre à vos questions et vous accompagner en cas de problème technique.
+        </p>
+
+      </details>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ===================================
+     FOOTER ALL-IN TV
+=================================== -->
+
+<footer class="allin-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-grid">
+
+      <!-- MARQUE -->
+
+      <div>
+
+        <a href="index.html" class="footer-logo">
+          ALL-IN TV
+        </a>
+
+        <p class="footer-desc">
+          Votre divertissement, en un seul endroit.
+          Découvrez nos forfaits et profitez
+          d'une expérience simple et accessible.
+        </p>
+
+      </div>
+
+
+      <!-- NAVIGATION -->
+
+      <div>
+
+        <h3>Navigation</h3>
+
+        <nav class="footer-links">
+
+          <a href="index.html">
+            Forfaits
+          </a>
+
+          <a href="comparatif.html">
+            Comparatif
+          </a>
+
+          <a href="guide-installation.html">
+            Guide d'installation
+          </a>
+
+          <a href="mon-compte.html">
+            Mon compte
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- ASSISTANCE -->
+
+      <div>
+
+        <h3>Assistance</h3>
+
+        <nav class="footer-links">
+
+          <a href="questions.html">
+            Questions fréquentes
+          </a>
+
+          <a href="contact.html">
+            Nous contacter
+          </a>
+
+          <a href="guide-installation.html">
+            Aide à l'installation
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- INFORMATIONS -->
+
+      <div>
+
+        <h3>Informations</h3>
+
+        <nav class="footer-links">
+
+          <a href="index.html#forfaits">
+            Nos forfaits
+          </a>
+
+          <a href="contact.html">
+            Activation
+          </a>
+
+          <a href="contact.html">
+            Renouvellement
+          </a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+
+    <!-- BAS DU FOOTER -->
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 ALL-IN TV.
+        Tous droits réservés.
+      </span>
+
+      <span>
+        Votre divertissement,
+        notre priorité.
+      </span>
+
+    </div>
+
+
+    <!-- AVIS DE NON-RESPONSABILITÉ -->
+
+    <p style="
+      color:#8493aa;
+      font-size:11px;
+      line-height:1.7;
+      margin-top:20px;
+      text-align:center;
+    ">
+      ALL-IN TV et ses fournisseurs déclinent toute
+      responsabilité concernant les contenus,
+      les interruptions et la disponibilité des
+      services tiers. Aucun contenu n’est hébergé
+      par ALL-IN TV. Aucun remboursement après
+      activation, sous réserve des lois applicables.
+    </p>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

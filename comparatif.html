@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ALL-IN TV – Comparatif des forfaits</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================
+   HEADER ALL-IN TV
+   IDENTIQUE AU GUIDE D'INSTALLATION
+========================================= */
+
+header.nav {
+  position:relative;
+  z-index:100;
+  width:100%;
+  height:64px !important;
+  min-height:64px !important;
+  padding:0 !important;
+  background:linear-gradient(180deg,#03101f,#030c18);
+  border-bottom:1px solid rgba(40,123,255,.15);
+  box-sizing:border-box;
+}
+
+header.nav .nav-in {
+  width:100%;
+  max-width:1200px;
+  height:64px !important;
+  min-height:64px !important;
+  margin:0 auto;
+  padding:0 18px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px;
+  box-sizing:border-box;
+}
+
+header.nav .logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  height:48px;
+  line-height:0;
+}
+
+header.nav .nav-logo {
+  display:block;
+  width:145px !important;
+  height:48px !important;
+  object-fit:contain;
+  object-position:left center;
+}
+
+header.nav .links {
+  display:flex !important;
+  flex:1;
+  height:64px !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:22px !important;
+}
+
+header.nav .links a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  color:#d7deea;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+
+header.nav .links a:hover {
+  color:#ffffff;
+}
+
+header.nav .links a.on {
+  color:#ffffff;
+}
+
+header.nav .links a.on::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:3px;
+  border-radius:10px;
+  background:#287BFF;
+  box-shadow:0 0 10px rgba(40,123,255,.55);
+}
+
+header.nav .links a.account-link {
+  color:#65A9FF;
+  font-weight:700;
+}
+
+header.nav .links a.btn-accent {
+  width:92px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border-radius:9px;
+  background:linear-gradient(180deg,#3f93ff,#287bff);
+  color:#ffffff;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid rgba(120,180,255,.45);
+  box-shadow:0 8px 18px rgba(40,123,255,.20);
+  box-sizing:border-box;
+}
+
+header.nav .links a.btn-accent:hover {
+  background:linear-gradient(180deg,#5aa4ff,#3489ff);
+  transform:translateY(-1px);
+}
+
+/* ===================================
+   PAGE COMPARATIF
+=================================== */
+
+.comparison-page {
+  max-width:1100px;
+  margin:0 auto;
+  padding:65px 20px 80px;
+}
+
+/* INTRODUCTION */
+
+.page-head {
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 45px;
+}
+
+.page-head h1 {
+  margin:22px 0 14px;
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.3;
+  color:#fff;
+}
+
+.page-head h1 span {
+  color:#65a9ff;
+  text-shadow:0 0 20px rgba(40,123,255,.3);
+}
+
+.page-head .lead {
+  color:#b5c5dc;
+  font-size:15px;
+  line-height:1.8;
+  max-width:650px;
+  margin:0 auto;
+}
+
+/* LABEL */
+
+.comparison-label {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border:1px solid rgba(65,145,255,.4);
+  border-radius:30px;
+  background:rgba(40,123,255,.1);
+  color:#78b5ff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+/* ===================================
+   TABLEAU
+=================================== */
+
+.comparison-card {
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(75,145,255,.3);
+  border-radius:20px;
+  background:linear-gradient(145deg,#0c1d34,#071326);
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+}
+
+.comparison-card::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #287bff,
+    #75baff,
+    #287bff,
+    transparent
+  );
+}
+
+.table-heading {
+  padding:25px 28px;
+  border-bottom:1px solid rgba(112,153,201,.16);
+}
+
+.table-heading h2 {
+  margin:0;
+  color:#fff;
+  font-size:19px;
+}
+
+.table-heading p {
+  margin:7px 0 0;
+  color:#8fa7c5;
+  font-size:12px;
+}
+
+/* TABLEAU RESPONSIVE */
+
+.table-responsive {
+  width:100%;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#287bff #0b1b30;
+}
+
+.comparison-table {
+  width:100%;
+  min-width:760px;
+  border-collapse:separate;
+  border-spacing:0;
+  color:#dce8f8;
+  text-align:center;
+}
+
+.comparison-table thead th {
+  padding:23px 17px;
+  background:#0d2039;
+  color:#8faed3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  border-bottom:1px solid rgba(75,145,255,.2);
+}
+
+.comparison-table thead th:first-child {
+  text-align:left;
+  padding-left:28px;
+}
+
+.comparison-table tbody td {
+  padding:23px 17px;
+  border-bottom:1px solid rgba(112,153,201,.12);
+  font-size:13px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom:none;
+}
+
+.comparison-table tbody tr:not(.featured-row):hover {
+  background:rgba(40,123,255,.045);
+}
+
+/* NOM DES FORFAITS */
+
+.plan-name-cell {
+  text-align:left;
+  padding-left:28px !important;
+}
+
+.plan-title {
+  display:block;
+  color:#fff;
+  font-size:15px;
+  font-weight:800;
+}
+
+.plan-subtitle {
+  display:block;
+  margin-top:5px;
+  color:#8098b7;
+  font-size:10px;
+}
+
+/* PRIX */
+
+.price-cell {
+  color:#fff;
+  font-size:19px !important;
+  font-weight:800 !important;
+}
+
+.month-cell {
+  color:#b8d6ff;
+  font-weight:700 !important;
+}
+
+/* ÉCONOMIES */
+
+.saving {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 11px;
+  border:1px solid rgba(52,211,153,.2);
+  border-radius:8px;
+  background:rgba(16,185,129,.08);
+  color:#54d6a8;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* BADGE POPULAIRE */
+
+.popular-badge {
+  display:inline-flex;
+  margin-top:8px;
+  padding:5px 9px;
+  border:1px solid rgba(65,145,255,.4);
+  border-radius:5px;
+  background:rgba(40,123,255,.14);
+  color:#83baff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.7px;
+}
+
+/* FORFAIT MIS EN AVANT */
+
+.featured-row {
+  background:linear-gradient(
+    90deg,
+    rgba(40,123,255,.12),
+    rgba(40,123,255,.055)
+  );
+}
+
+.featured-row td {
+  border-top:1px solid rgba(65,145,255,.25);
+  border-bottom:1px solid rgba(65,145,255,.25) !important;
+}
+
+.featured-row .price-cell {
+  color:#75baff;
+  font-size:21px !important;
+}
+
+.featured-row .plan-title {
+  color:#75baff;
+}
+
+/* CONNEXIONS */
+
+.connection-number {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:34px;
+  min-height:30px;
+  padding:5px 9px;
+  border:1px solid rgba(75,145,255,.22);
+  border-radius:7px;
+  background:rgba(40,123,255,.08);
+  color:#b9d8ff;
+  font-weight:800;
+}
+
+/* ===================================
+   INFORMATIONS SOUS LE TABLEAU
+=================================== */
+
+.savings-summary {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:20px;
+}
+
+.savings-box {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:20px;
+  border:1px solid rgba(75,145,255,.22);
+  border-radius:13px;
+  background:rgba(11,29,51,.85);
+}
+
+.savings-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(65,145,255,.3);
+  border-radius:11px;
+  background:rgba(40,123,255,.12);
+  font-size:19px;
+}
+
+.savings-box strong {
+  display:block;
+  margin-bottom:4px;
+  color:#fff;
+  font-size:13px;
+}
+
+.savings-box p {
+  margin:0;
+  color:#8fa7c5;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* NOTE */
+
+.comparison-note {
+  margin:22px 0 0;
+  padding:16px 18px;
+  border-left:3px solid #287bff;
+  border-radius:0 9px 9px 0;
+  background:rgba(40,123,255,.07);
+  color:#91a8c5;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.comparison-note strong {
+  color:#c9e0ff;
+}
+
+/* BOUTON */
+
+.comparison-actions {
+  display:flex;
+  justify-content:center;
+  margin-top:35px;
+}
+
+.comparison-actions .btn {
+  min-width:210px;
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+.footer-links {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.footer-links a {
+  color:#a7b4c8;
+  font-size:14px;
+  transition:color .2s ease;
+}
+
+.footer-links a:hover {
+  color:#65a9ff;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:700px) {
+
+  header.nav {
+    height:auto !important;
+    min-height:64px !important;
+  }
+
+  header.nav .nav-in {
+    height:auto !important;
+    min-height:64px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    gap:5px;
+    padding:5px 12px 9px !important;
+  }
+
+  header.nav .logo {
+    height:42px;
+  }
+
+  header.nav .nav-logo {
+    width:135px !important;
+    height:42px !important;
+  }
+
+  header.nav .links {
+    width:100%;
+    height:auto !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    gap:4px 13px !important;
+  }
+
+  header.nav .links a {
+    height:30px;
+    font-size:11px;
+  }
+
+  header.nav .links a.on::after {
+    height:2px;
+  }
+
+  header.nav .links a.btn-accent {
+    width:82px;
+    height:32px;
+    min-height:32px;
+  }
+
+  .comparison-page {
+    padding:40px 15px 55px;
+  }
+
+  .page-head {
+    margin-bottom:30px;
+  }
+
+  .page-head .lead {
+    font-size:13px;
+  }
+
+  .comparison-card {
+    border-radius:14px;
+  }
+
+  .table-heading {
+    padding:20px;
+  }
+
+  .table-heading h2 {
+    font-size:16px;
+  }
+
+  .comparison-table {
+    min-width:700px;
+  }
+
+  .comparison-table thead th {
+    padding:18px 13px;
+    font-size:9px;
+  }
+
+  .comparison-table tbody td {
+    padding:19px 13px;
+    font-size:12px;
+  }
+
+  .comparison-table .plan-name-cell {
+    padding-left:20px !important;
+  }
+
+  .savings-summary {
+    grid-template-columns:1fr;
+    gap:11px;
+  }
+
+  .savings-box {
+    padding:16px;
+  }
+
+  .comparison-actions .btn {
+    width:100%;
+  }
+
+}
+
+
+
+/* ALIGNER LE GAP COMPARATIF SUR FORFAITS */
+
+.page-head {
+  margin-top: -50px !important;
+  padding-top: 0 !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===================================
+     HEADER
+=================================== -->
+
+<header class="nav">
+
+  <div class="wrap nav-in">
+
+    <a href="index.html" class="logo" aria-label="ALL-IN TV">
+
+      <img
+        src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+        alt="ALL-IN TV"
+        class="nav-logo"
+      >
+
+    </a>
+
+    <nav class="links">
+
+      <a href="index.html">Forfaits</a>
+
+      <a href="comparatif.html" class="on">
+        Comparatif
+      </a>
+
+      <a href="guide-installation.html">
+        Guide d’installation
+      </a>
+
+      <a href="questions.html">
+        Questions
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
+      <a href="mon-compte.html" class="account-link">
+        Mon compte
+      </a>
+
+      <a href="index.html#forfaits" class="btn btn-accent">
+        S’abonner
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- ===================================
+     CONTENU PRINCIPAL
+=================================== -->
+
+<main class="comparison-page">
+
+  <!-- INTRODUCTION -->
+
+  <section class="page-head">
+
+    <div class="comparison-label">
+      COMPARATIF DES FORFAITS
+    </div>
+
+    <h1>
+      Trouvez votre <span>forfait idéal.</span>
+    </h1>
+
+    <p class="lead">
+      Comparez nos différentes durées d'abonnement,
+      visualisez les économies et choisissez
+      la formule qui vous convient.
+    </p>
+
+  </section>
+
+
+  <!-- TABLEAU -->
+
+  <section>
+
+    <div class="comparison-card">
+
+      <div class="table-heading">
+
+        <h2>Comparaison des forfaits</h2>
+
+        <p>
+          Toutes les informations pour faire le bon choix.
+        </p>
+
+      </div>
+
+      <div class="table-responsive">
+
+        <table class="comparison-table">
+
+          <thead>
+
+            <tr>
+              <th>Forfait</th>
+              <th>Prix total</th>
+              <th>Prix / mois</th>
+              <th>Économie</th>
+              <th>Connexions</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <!-- 3 MOIS -->
+
+            <tr>
+
+              <td class="plan-name-cell">
+
+                <span class="plan-title">
+                  3 mois
+                </span>
+
+                <span class="plan-subtitle">
+                  Tarif de référence
+                </span>
+
+              </td>
+
+              <td class="price-cell">70 $</td>
+
+              <td class="month-cell">23,33 $</td>
+
+              <td>
+                <span style="color:#8298b5;font-size:12px;">
+                  Prix de base
+                </span>
+              </td>
+
+              <td>
+                <span class="connection-number">1</span>
+              </td>
+
+            </tr>
+
+
+            <!-- 7 MOIS -->
+
+            <tr>
+
+              <td class="plan-name-cell">
+
+                <span class="plan-title">
+                  7 mois
+                </span>
+
+                <span class="plan-subtitle">
+                  Plus d'économies
+                </span>
+
+              </td>
+
+              <td class="price-cell">100 $</td>
+
+              <td class="month-cell">14,29 $</td>
+
+              <td>
+                <span class="saving">38,8 %</span>
+              </td>
+
+              <td>
+                <span class="connection-number">1</span>
+              </td>
+
+            </tr>
+
+
+            <!-- 14 MOIS -->
+
+            <tr class="featured-row">
+
+              <td class="plan-name-cell">
+
+                <span class="plan-title">
+                  14 mois
+                </span>
+
+                <span class="popular-badge">
+                  LE PLUS AVANTAGEUX
+                </span>
+
+              </td>
+
+              <td class="price-cell">180 $</td>
+
+              <td class="month-cell">12,86 $</td>
+
+              <td>
+                <span class="saving">44,9 %</span>
+              </td>
+
+              <td>
+                <span class="connection-number">1 à 3</span>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+
+    <!-- ÉCONOMIES -->
+
+    <div class="savings-summary">
+
+      <div class="savings-box">
+
+        <div class="savings-icon">↘</div>
+
+        <div>
+
+          <strong>Forfait 7 mois</strong>
+
+          <p>
+            9,05 $ de moins par mois
+            comparativement au forfait 3 mois.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="savings-box">
+
+        <div class="savings-icon">★</div>
+
+        <div>
+
+          <strong>Forfait 14 mois</strong>
+
+          <p>
+            10,48 $ de moins par mois
+            comparativement au forfait 3 mois.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- NOTE -->
+
+    <div class="comparison-note">
+
+      <strong>À savoir :</strong>
+
+      les économies sont calculées en comparant
+      le prix mensuel de chaque forfait au tarif
+      mensuel du forfait 3 mois (70 $ ÷ 3).
+
+      Les prix mensuels sont arrondis à deux décimales.
+
+    </div>
+
+
+    <!-- BOUTON -->
+
+    <div class="comparison-actions">
+
+      <a href="index.html#forfaits" class="btn btn-accent">
+        Découvrir les forfaits
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ===================================
+     FOOTER ALL-IN TV
+=================================== -->
+
+<footer class="allin-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-grid">
+
+
+      <!-- MARQUE -->
+
+      <div>
+
+        <a href="index.html" class="footer-logo">
+          ALL-IN TV
+        </a>
+
+        <p class="footer-desc">
+          Votre divertissement, en un seul endroit.
+          Découvrez nos forfaits et profitez
+          d'une expérience simple et accessible.
+        </p>
+
+      </div>
+
+
+      <!-- NAVIGATION -->
+
+      <div>
+
+        <h3>Navigation</h3>
+
+        <nav class="footer-links">
+
+          <a href="index.html">
+            Forfaits
+          </a>
+
+          <a href="comparatif.html">
+            Comparatif
+          </a>
+
+          <a href="guide-installation.html">
+            Guide d'installation
+          </a>
+
+          <a href="mon-compte.html">
+            Mon compte
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- ASSISTANCE -->
+
+      <div>
+
+        <h3>Assistance</h3>
+
+        <nav class="footer-links">
+
+          <a href="questions.html">
+            Questions fréquentes
+          </a>
+
+          <a href="contact.html">
+            Nous contacter
+          </a>
+
+          <a href="guide-installation.html">
+            Aide à l'installation
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- INFORMATIONS -->
+
+      <div>
+
+        <h3>Informations</h3>
+
+        <nav class="footer-links">
+
+          <a href="index.html#forfaits">
+            Nos forfaits
+          </a>
+
+          <a href="contact.html">
+            Activation
+          </a>
+
+          <a href="contact.html">
+            Renouvellement
+          </a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+
+    <!-- BAS DU FOOTER -->
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 ALL-IN TV.
+        Tous droits réservés.
+      </span>
+
+      <span>
+        Votre divertissement,
+        notre priorité.
+      </span>
+
+    </div>
+
+
+    <!-- AVIS DE NON-RESPONSABILITÉ -->
+
+    <p style="
+      color:#8493aa;
+      font-size:11px;
+      line-height:1.7;
+      margin-top:20px;
+      text-align:center;
+    ">
+
+      ALL-IN TV et ses fournisseurs déclinent toute
+      responsabilité concernant les contenus,
+      les interruptions et la disponibilité des
+      services tiers. Aucun contenu n’est hébergé
+      par ALL-IN TV. Aucun remboursement après
+      activation, sous réserve des lois applicables.
+
+    </p>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
