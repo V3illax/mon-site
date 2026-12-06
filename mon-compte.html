@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Mon compte | ALL-IN TV</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --blue: #287BFF;
+  --light: #65a9ff;
+  --bg: #06142a;
+  --card: #0b0b0b;
+}
+
+body {
+  background:
+    radial-gradient(
+      ellipse at top center,
+      #0b2144 0%,
+      #07172f 48%,
+      #050d1c 100%
+    );
+
+  background-attachment: fixed;
+  color: white;
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   HEADER ALL-IN TV
+   IDENTIQUE AU GUIDE D'INSTALLATION
+========================================= */
+
+header.nav {
+  position:relative;
+  z-index:100;
+  width:100%;
+  height:64px !important;
+  min-height:64px !important;
+  padding:0 !important;
+  background:linear-gradient(180deg,#03101f,#030c18);
+  border-bottom:1px solid rgba(40,123,255,.15);
+  box-sizing:border-box;
+}
+
+header.nav .nav-in {
+  width:100%;
+  max-width:1200px;
+  height:64px !important;
+  min-height:64px !important;
+  margin:0 auto;
+  padding:0 18px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px;
+  box-sizing:border-box;
+}
+
+header.nav .logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  height:48px;
+  line-height:0;
+}
+
+header.nav .nav-logo {
+  display:block;
+  width:145px !important;
+  height:48px !important;
+  object-fit:contain;
+  object-position:left center;
+}
+
+header.nav .nav-links {
+  display:flex !important;
+  flex:1;
+  height:64px !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:22px !important;
+}
+
+header.nav .nav-links a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  color:#d7deea;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+
+header.nav .nav-links a:hover {
+  color:#ffffff;
+}
+
+header.nav .nav-links a.active {
+  color:#ffffff;
+}
+
+header.nav .nav-links a.active::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:3px;
+  border-radius:10px;
+  background:#287BFF;
+  box-shadow:0 0 10px rgba(40,123,255,.55);
+}
+
+header.nav .nav-links a.btn-accent {
+  width:92px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border-radius:9px;
+  background:linear-gradient(180deg,#3f93ff,#287bff);
+  color:#ffffff;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid rgba(120,180,255,.45);
+  box-shadow:0 8px 18px rgba(40,123,255,.20);
+  box-sizing:border-box;
+}
+
+header.nav .nav-links a.btn-accent:hover {
+  background:linear-gradient(180deg,#5aa4ff,#3489ff);
+  transform:translateY(-1px);
+}
+
+/* =========================================
+   ESPACE CLIENT
+========================================= */
+
+.main {
+  width:92%;
+  max-width:1050px;
+  margin:65px auto;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:38px;
+}
+
+.pill {
+  display:inline-block;
+  padding:9px 17px;
+  border:1px solid #174b91;
+  border-radius:30px;
+  color:var(--light);
+  background:#071326;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-family:Unbounded,sans-serif;
+  font-size:clamp(25px,5vw,40px);
+  margin-bottom:16px;
+}
+
+.hero h1 span {
+  color:var(--blue);
+}
+
+.hero p {
+  color:#999;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* =========================================
+   CARTE CONNEXION / INSCRIPTION
+========================================= */
+
+.card {
+  max-width:490px;
+  margin:auto;
+  padding:30px;
+  background:linear-gradient(145deg,#101010,#070707);
+  border:1px solid #252525;
+  border-radius:17px;
+  box-shadow:0 0 30px rgba(40,123,255,.08);
+}
+
+.tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:27px;
+}
+
+.tab {
+  background:#111;
+  border:1px solid #333;
+  color:#aaa;
+  border-radius:9px;
+  padding:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.tab.active {
+  background:#10264a;
+  color:white;
+  border-color:var(--blue);
+}
+
+/* =========================================
+   FORMULAIRES
+========================================= */
+
+label {
+  display:block;
+  color:#ddd;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+input {
+  width:100%;
+  padding:15px;
+  background:#080808;
+  color:white;
+  border:1px solid #303030;
+  border-radius:9px;
+  outline:none;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 10px rgba(40,123,255,.18);
+}
+
+.btn {
+  display:block;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:9px;
+  background:var(--blue);
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover {
+  background:#5598ff;
+  box-shadow:0 0 20px rgba(40,123,255,.3);
+}
+
+.btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.forgot {
+  display:block;
+  width:100%;
+  text-align:right;
+  color:var(--light);
+  font-size:12px;
+  margin:-7px 0 20px;
+  cursor:pointer;
+  background:none;
+  border:none;
+}
+
+.message {
+  display:none;
+  padding:13px;
+  margin-bottom:18px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.message.error {
+  display:block;
+  background:#301010;
+  border:1px solid #7c2929;
+  color:#ffaaaa;
+}
+
+.message.success {
+  display:block;
+  background:#102719;
+  border:1px solid #236c3c;
+  color:#9bffc1;
+}
+
+.hidden {
+  display:none !important;
+}
+
+.support {
+  text-align:center;
+  margin-top:25px;
+  color:#888;
+  font-size:13px;
+}
+
+.support a {
+  color:var(--light);
+  text-decoration:none;
+}
+
+/* =========================================
+   TABLEAU DE BORD CLIENT
+========================================= */
+
+.dashboard {
+  max-width:720px;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:17px;
+  padding-bottom:24px;
+  margin-bottom:24px;
+  border-bottom:1px solid #292929;
+}
+
+.avatar {
+  display:grid;
+  place-items:center;
+  width:65px;
+  height:65px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#102b52;
+  border:1px solid var(--blue);
+  font-size:27px;
+}
+
+.profile h2 {
+  font-size:19px;
+  margin-bottom:7px;
+}
+
+.profile p {
+  color:#999;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.info {
+  background:#080808;
+  border:1px solid #242424;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:16px;
+}
+
+.info h3 {
+  color:var(--light);
+  font-size:14px;
+  margin-bottom:17px;
+}
+
+.info-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:13px 0;
+  border-bottom:1px solid #222;
+  font-size:13px;
+}
+
+.info-row:last-child {
+  border:none;
+}
+
+.info-row span:first-child {
+  color:#999;
+}
+
+.info-row span:last-child {
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+
+.status {
+  color:#ffca70;
+  font-weight:700;
+}
+
+.logout {
+  background:#202020;
+  border:1px solid #444;
+  margin-top:12px;
+}
+
+.logout:hover {
+  background:#333;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  border-top:1px solid #202020;
+  padding:28px 15px;
+  text-align:center;
+  color:#777;
+  font-size:12px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:700px) {
+
+  header.nav {
+    height:auto !important;
+    min-height:64px !important;
+  }
+
+  header.nav .nav-in {
+    height:auto !important;
+    min-height:64px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    gap:5px;
+    padding:5px 12px 9px !important;
+  }
+
+  header.nav .logo {
+    height:42px;
+  }
+
+  header.nav .nav-logo {
+    width:135px !important;
+    height:42px !important;
+  }
+
+  header.nav .nav-links {
+    width:100%;
+    height:auto !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    gap:4px 13px !important;
+  }
+
+  header.nav .nav-links a {
+    height:30px;
+    font-size:11px;
+  }
+
+  header.nav .nav-links a.active::after {
+    height:2px;
+  }
+
+  header.nav .nav-links a.btn-accent {
+    width:82px;
+    height:32px;
+    min-height:32px;
+  }
+
+  .main {
+    margin:40px auto;
+  }
+
+  .card {
+    padding:22px;
+  }
+
+  .info-row {
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .info-row span:last-child {
+    text-align:left;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     HEADER ALL-IN TV
+========================================= -->
+
+<header class="nav">
+
+  <div class="nav-in">
+
+    <a href="index.html" class="logo">
+
+      <img
+        src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+        alt="ALL-IN TV"
+        class="nav-logo"
+      >
+
+    </a>
+
+    <nav class="nav-links">
+
+      <a href="index.html">Forfaits</a>
+
+      <a href="comparatif.html">Comparatif</a>
+
+      <a href="guide-installation.html">Guide d'installation</a>
+
+      <a href="questions.html">Questions</a>
+
+      <a href="contact.html">Contact</a>
+
+      <a href="mon-compte.html" class="active">Mon compte</a>
+
+      <a href="index.html#forfaits" class="btn btn-accent">
+        S’abonner
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- =========================================
+     CONTENU PRINCIPAL
+========================================= -->
+
+<main class="main">
+
+  <section class="hero">
+
+    <div class="pill">ESPACE CLIENT</div>
+
+    <h1>MON <span>COMPTE</span></h1>
+
+    <p>
+      Bienvenue dans votre espace personnel ALL-IN TV.
+      Connectez-vous ou créez votre compte gratuitement.
+    </p>
+
+  </section>
+
+
+  <!-- CONNEXION ET INSCRIPTION -->
+
+  <section class="card" id="authCard">
+
+    <div class="tabs">
+
+      <button class="tab active" id="loginTab" type="button">
+        Connexion
+      </button>
+
+      <button class="tab" id="signupTab" type="button">
+        Inscription
+      </button>
+
+    </div>
+
+    <div id="message" class="message" role="status"></div>
+
+    <form id="authForm">
+
+      <div id="nameFields" class="hidden">
+
+        <label for="firstName">Prénom</label>
+
+        <input
+          id="firstName"
+          type="text"
+          autocomplete="given-name"
+          placeholder="Votre prénom"
+        >
+
+        <label for="lastName">Nom</label>
+
+        <input
+          id="lastName"
+          type="text"
+          autocomplete="family-name"
+          placeholder="Votre nom"
+        >
+
+      </div>
+
+      <label for="email">Adresse e-mail</label>
+
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        placeholder="exemple@email.com"
+        required
+      >
+
+      <label for="password">Mot de passe</label>
+
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        minlength="8"
+        placeholder="Minimum 8 caractères"
+        required
+      >
+
+      <button
+        type="button"
+        class="forgot"
+        id="forgotPassword"
+      >
+        Mot de passe oublié ?
+      </button>
+
+      <button class="btn" type="submit" id="submitBtn">
+        Se connecter
+      </button>
+
+    </form>
+
+    <div class="support">
+      Besoin d'aide ?
+      <a href="contact.html">Contactez notre assistance.</a>
+    </div>
+
+  </section>
+
+
+  <!-- TABLEAU DE BORD CLIENT -->
+
+  <section class="card dashboard hidden" id="dashboard">
+
+    <div class="profile">
+
+      <div class="avatar">👤</div>
+
+      <div>
+        <h2 id="customerName">Bienvenue !</h2>
+        <p id="customerEmail"></p>
+      </div>
+
+    </div>
+
+    <div class="info">
+
+      <h3>MES INFORMATIONS</h3>
+
+      <div class="info-row">
+        <span>Nom</span>
+        <span id="profileName">-</span>
+      </div>
+
+      <div class="info-row">
+        <span>E-mail</span>
+        <span id="profileEmail">-</span>
+      </div>
+
+    </div>
+
+    <div class="info">
+
+      <h3>MON ABONNEMENT</h3>
+
+      <div class="info-row">
+        <span>Forfait</span>
+        <span id="planName">Non attribué</span>
+      </div>
+
+      <div class="info-row">
+        <span>Statut</span>
+        <span class="status" id="planStatus">
+          En attente d'activation
+        </span>
+      </div>
+
+      <div class="info-row">
+        <span>Date d'expiration</span>
+        <span id="expiryDate">Non disponible</span>
+      </div>
+
+    </div>
+
+    <p style="font-size:12px;color:#999;line-height:1.7;margin-bottom:18px">
+      Votre abonnement apparaîtra ici après validation de votre paiement
+      et activation par ALL-IN TV.
+    </p>
+
+    <a
+      href="index.html#forfaits"
+      class="btn"
+      style="display:block;text-align:center;text-decoration:none"
+    >
+      Découvrir les forfaits
+    </a>
+
+    <button class="btn logout" id="logoutBtn" type="button">
+      Se déconnecter
+    </button>
+
+    <div class="support">
+      Une question ?
+      <a href="contact.html">Contactez-nous.</a>
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+  © 2026 ALL-IN TV – Tous droits réservés.
+</footer>
+
+
+<!-- =========================================
+     SUPABASE : AUTHENTIFICATION
+========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(() => {
+
+  "use strict";
+
+  // CONFIGURATION SUPABASE
+  // Conserve tes vraies informations si tu les as déjà configurées.
+
+  const SUPABASE_URL = "TON_URL_SUPABASE";
+  const SUPABASE_ANON_KEY = "TA_CLE_PUBLIQUE_SUPABASE";
+
+  const authCard = document.getElementById("authCard");
+  const dashboard = document.getElementById("dashboard");
+  const message = document.getElementById("message");
+  const nameFields = document.getElementById("nameFields");
+  const submitBtn = document.getElementById("submitBtn");
+
+  let mode = "login";
+  let client = null;
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+  }
+
+  function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+  }
+
+  function setMode(nextMode) {
+
+    mode = nextMode;
+
+    clearMessage();
+
+    document.getElementById("loginTab")
+      .classList.toggle("active", mode === "login");
+
+    document.getElementById("signupTab")
+      .classList.toggle("active", mode === "signup");
+
+    nameFields.classList.toggle("hidden", mode !== "signup");
+
+    document.getElementById("forgotPassword")
+      .classList.toggle("hidden", mode !== "login");
+
+    document.getElementById("firstName").required =
+      mode === "signup";
+
+    document.getElementById("lastName").required =
+      mode === "signup";
+
+    submitBtn.textContent =
+      mode === "login" ? "Se connecter" : "Créer mon compte";
+
+    document.getElementById("password").autocomplete =
+      mode === "login" ? "current-password" : "new-password";
+  }
+
+  function showAuth() {
+    dashboard.classList.add("hidden");
+    authCard.classList.remove("hidden");
+  }
+
+  function showDashboard(user) {
+
+    const data = user.user_metadata || {};
+
+    const fullName = [
+      data.first_name || "",
+      data.last_name || ""
+    ].join(" ").trim();
+
+    document.getElementById("customerName").textContent =
+      fullName || "Bienvenue !";
+
+    document.getElementById("customerEmail").textContent =
+      user.email || "";
+
+    document.getElementById("profileName").textContent =
+      fullName || "Non renseigné";
+
+    document.getElementById("profileEmail").textContent =
+      user.email || "";
+
+    authCard.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+  }
+
+  document.getElementById("loginTab").addEventListener(
+    "click", () => setMode("login")
+  );
+
+  document.getElementById("signupTab").addEventListener(
+    "click", () => setMode("signup")
+  );
+
+  document.getElementById("authForm").addEventListener(
+    "submit",
+    async (event) => {
+
+      event.preventDefault();
+      clearMessage();
+
+      if (!client) {
+        showMessage(
+          "La connexion n'est pas encore configurée. Contactez ALL-IN TV.",
+          "error"
+        );
+        return;
+      }
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      submitBtn.disabled = true;
+
+      try {
+
+        if (mode === "signup") {
+
+          const firstName =
+            document.getElementById("firstName").value.trim();
+
+          const lastName =
+            document.getElementById("lastName").value.trim();
+
+          if (!firstName || !lastName) {
+            showMessage("Veuillez entrer votre prénom et votre nom.", "error");
+            return;
+          }
+
+          if (password.length < 8) {
+            showMessage("Le mot de passe doit contenir au moins 8 caractères.", "error");
+            return;
+          }
+
+          const { data, error } = await client.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                first_name: firstName,
+                last_name: lastName
+              },
+              emailRedirectTo: window.location.origin +
+                window.location.pathname
+            }
+          });
+
+          if (error) throw error;
+
+          if (data.session) {
+            showDashboard(data.user);
+          } else {
+            showMessage(
+              "Votre compte a été créé. Vérifiez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.",
+              "success"
+            );
+          }
+
+        } else {
+
+          const { data, error } =
+            await client.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) throw error;
+
+          showDashboard(data.user);
+
+        }
+
+      } catch (error) {
+
+        showMessage(error.message, "error");
+
+      } finally {
+
+        submitBtn.disabled = false;
+
+      }
+
+    }
+  );
+
+  document.getElementById("forgotPassword").addEventListener(
+    "click",
+    async () => {
+
+      clearMessage();
+
+      if (!client) {
+        showMessage("La connexion Supabase n'est pas configurée.", "error");
+        return;
+      }
+
+      const email = document.getElementById("email").value.trim();
+
+      if (!email) {
+        showMessage("Entrez votre adresse e-mail.", "error");
+        return;
+      }
+
+      try {
+
+        const { error } = await client.auth.resetPasswordForEmail(
+          email,
+          {
+            redirectTo: window.location.origin +
+              window.location.pathname
+          }
+        );
+
+        if (error) throw error;
+
+        showMessage(
+          "Si cette adresse correspond à un compte, un e-mail de réinitialisation sera envoyé.",
+          "success"
+        );
+
+      } catch (error) {
+
+        showMessage(error.message, "error");
+
+      }
+
+    }
+  );
+
+  document.getElementById("logoutBtn").addEventListener(
+    "click",
+    async () => {
+
+      if (!client) return;
+
+      const { error } = await client.auth.signOut();
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      showAuth();
+      setMode("login");
+
+    }
+  );
+
+  // INITIALISATION
+
+  function initialize() {
+
+    if (
+      SUPABASE_URL === "TON_URL_SUPABASE" ||
+      SUPABASE_ANON_KEY === "TA_CLE_PUBLIQUE_SUPABASE"
+    ) {
+      showAuth();
+      return;
+    }
+
+    if (!window.supabase) {
+      showMessage(
+        "Impossible de charger le service de connexion. Vérifiez votre connexion Internet.",
+        "error"
+      );
+      return;
+    }
+
+    client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    client.auth.getSession().then(({ data, error }) => {
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      if (data.session) {
+        showDashboard(data.session.user);
+      } else {
+        showAuth();
+      }
+
+    }).catch(error => {
+      showMessage(error.message, "error");
+    });
+
+    client.auth.onAuthStateChange((event, session) => {
+
+      if (event === "SIGNED_OUT") {
+        showAuth();
+      }
+
+      if (event === "SIGNED_IN" && session) {
+        showDashboard(session.user);
+      }
+
+    });
+
+  }
+
+  initialize();
+
+})();
+</script>
+
+</body>
+</html>

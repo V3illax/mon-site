@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ALL-IN TV – Guide d’installation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* HEADER IDENTIQUE A QUESTIONS ET FORFAITS */
+
+header.nav {
+  position:relative;
+  z-index:100;
+  width:100%;
+  height:64px !important;
+  min-height:64px !important;
+  padding:0 !important;
+  background:linear-gradient(180deg,#03101f,#030c18);
+  border-bottom:1px solid rgba(40,123,255,.15);
+  box-sizing:border-box;
+}
+
+header.nav .nav-in {
+  width:100%;
+  max-width:1200px;
+  height:64px !important;
+  min-height:64px !important;
+  margin:0 auto;
+  padding:0 18px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px;
+  box-sizing:border-box;
+}
+
+header.nav .logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  height:48px;
+  line-height:0;
+}
+
+/* LOGO IDENTIQUE A FORFAITS */
+
+header.nav .nav-in > .logo > img.nav-logo {
+  display:block !important;
+  flex:0 0 145px !important;
+  width:145px !important;
+  min-width:145px !important;
+  max-width:145px !important;
+  height:48px !important;
+  min-height:48px !important;
+  max-height:48px !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  transform:none !important;
+  filter:none !important;
+  opacity:1 !important;
+  box-sizing:border-box !important;
+}
+
+header.nav .links {
+  display:flex !important;
+  flex:1;
+  height:64px !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:22px !important;
+}
+
+header.nav .links a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  color:#d7deea;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+
+header.nav .links a:hover {
+  color:#ffffff;
+}
+
+header.nav .links a.on {
+  color:#ffffff;
+}
+
+header.nav .links a.on::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:3px;
+  border-radius:10px;
+  background:#287BFF;
+  box-shadow:0 0 10px rgba(40,123,255,.55);
+}
+
+header.nav .links a.account-link {
+  color:#65A9FF;
+  font-weight:700;
+}
+
+header.nav .links a.btn-accent {
+  width:92px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border-radius:9px;
+  background:linear-gradient(180deg,#3f93ff,#287bff);
+  color:#ffffff;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid rgba(120,180,255,.45);
+  box-shadow:0 8px 18px rgba(40,123,255,.20);
+  box-sizing:border-box;
+}
+
+header.nav .links a.btn-accent:hover {
+  background:linear-gradient(180deg,#5aa4ff,#3489ff);
+  transform:translateY(-1px);
+}
+
+/* RESPONSIVE HEADER */
+
+@media(max-width:700px) {
+
+  header.nav {
+    height:auto !important;
+    min-height:64px !important;
+  }
+
+  header.nav .nav-in {
+    height:auto !important;
+    min-height:64px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    gap:5px;
+    padding:5px 12px 9px !important;
+  }
+
+  header.nav .logo {
+    height:42px;
+  }
+
+  header.nav .nav-in > .logo > img.nav-logo {
+    flex:0 0 135px !important;
+    width:135px !important;
+    min-width:135px !important;
+    max-width:135px !important;
+    height:42px !important;
+    min-height:42px !important;
+    max-height:42px !important;
+  }
+
+  header.nav .links {
+    width:100%;
+    height:auto !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    gap:4px 13px !important;
+  }
+
+  header.nav .links a {
+    height:30px;
+    font-size:11px;
+  }
+
+  header.nav .links a.on::after {
+    height:2px;
+  }
+
+  header.nav .links a.btn-accent {
+    width:82px;
+    height:32px;
+    min-height:32px;
+  }
+}
+
+/* VIDEO INSTALLATION */
+
+.installation-video {
+  max-width:950px;
+  margin:30px auto 40px;
+  padding:28px;
+  background:linear-gradient(145deg,#0c1d36,#071326);
+  border:1px solid #287BFF;
+  border-radius:20px;
+  box-shadow:
+    0 0 15px rgba(40,123,255,.20),
+    0 0 35px rgba(40,123,255,.10);
+}
+
+.video-badge {
+  display:table;
+  margin:0 auto 15px;
+  padding:7px 14px;
+  border-radius:30px;
+  background:rgba(40,123,255,.12);
+  border:1px solid rgba(40,123,255,.35);
+  color:#5598FF;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.installation-video h2 {
+  color:#ffffff;
+  font-size:25px;
+  text-align:center;
+  margin:0 0 12px;
+}
+
+.installation-video p {
+  color:#a3b5ce;
+  font-size:14px;
+  text-align:center;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+
+/* LANGUES */
+
+.language-selector {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0;
+}
+
+.language-btn {
+  padding:13px 25px;
+  background:#0b1b30;
+  border:1px solid #244365;
+  border-radius:12px;
+  color:#ffffff;
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.language-btn:hover {
+  border-color:#287BFF;
+  background:rgba(40,123,255,.15);
+  transform:translateY(-2px);
+}
+
+.language-btn.active {
+  background:#287BFF;
+  border-color:#5598FF;
+  color:#ffffff;
+  box-shadow:
+    0 0 12px rgba(40,123,255,.65),
+    0 0 25px rgba(40,123,255,.30);
+}
+
+/* VIDEO PLAYER */
+
+.video-player {
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  overflow:hidden;
+  background:#000000;
+  border:1px solid #287BFF;
+  border-radius:16px;
+  box-shadow:
+    0 0 15px rgba(40,123,255,.35),
+    0 0 30px rgba(40,123,255,.15);
+}
+
+.video-player video {
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 9;
+  background:#000000;
+  object-fit:contain;
+}
+
+.video-player video:fullscreen {
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  background:#000000;
+}
+
+.video-info {
+  color:#a3b5ce;
+  font-size:12px;
+  text-align:center;
+  line-height:1.7;
+  margin-top:20px;
+}
+
+.video-error {
+  display:none;
+  color:#ffb86b;
+  font-size:14px;
+  text-align:center;
+  padding:15px;
+}
+
+/* GUIDES PAR APPAREIL */
+
+.guide {
+  max-width:950px;
+  margin:0 auto;
+}
+
+.guide details {
+  margin-bottom:14px;
+  padding:20px;
+  border:1px solid rgba(69,132,205,.35);
+  border-radius:14px;
+  background:linear-gradient(145deg,#0c1d36,#071326);
+  transition:border-color .25s ease;
+}
+
+.guide details:hover {
+  border-color:#287BFF;
+}
+
+.guide summary {
+  cursor:pointer;
+  color:#ffffff;
+  font-size:15px;
+  font-weight:700;
+}
+
+.guide ol {
+  padding-left:25px;
+  margin:18px 0 0;
+  color:#a3b5ce;
+}
+
+.guide li {
+  padding:6px 0;
+  font-size:14px;
+  line-height:1.7;
+}
+
+/* ASSISTANCE */
+
+.help {
+  max-width:950px;
+  margin:30px auto 0;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  border:1px solid rgba(40,123,255,.35);
+  border-radius:16px;
+  background:linear-gradient(145deg,#0c1d36,#071326);
+}
+
+.help b {
+  display:block;
+  color:#ffffff;
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.help span {
+  color:#a3b5ce;
+  font-size:13px;
+}
+
+/* FOOTER */
+
+.footer-links {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.footer-links a {
+  color:#a7b4c8;
+  font-size:14px;
+  transition:color .2s ease;
+}
+
+.footer-links a:hover {
+  color:#65a9ff;
+}
+
+/* RESPONSIVE CONTENU */
+
+@media(max-width:700px) {
+
+  .installation-video {
+    padding:16px;
+    margin:20px auto 30px;
+    border-radius:16px;
+  }
+
+  .installation-video h2 {
+    font-size:20px;
+  }
+
+  .installation-video p {
+    font-size:13px;
+  }
+
+  .language-btn {
+    padding:12px 18px;
+    font-size:13px;
+  }
+
+  .video-player {
+    max-width:100%;
+    border-radius:12px;
+  }
+
+  .help {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .help .btn {
+    width:100%;
+  }
+}
+
+/* CENTRAGE ET TEXTE BLANC - GUIDE INSTALLATION */
+
+.page-head {
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  margin:45px auto 35px;
+  color:#FFFFFF;
+}
+
+.page-head .pill {
+  margin:0 auto 15px;
+  color:#FFFFFF;
+}
+
+.page-head h1 {
+  width:100%;
+  text-align:center;
+  margin:0 auto 15px;
+  color:#FFFFFF !important;
+}
+
+.page-head .lead {
+  width:100%;
+  max-width:750px;
+  margin:0 auto;
+  text-align:center;
+  color:#FFFFFF !important;
+}
+
+/* ESPACE MINIMUM SOUS LE HEADER */
+
+.page-head {
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER ALL-IN TV -->
+
+<header class="nav">
+
+  <div class="wrap nav-in">
+
+    <a href="index.html" class="logo" aria-label="ALL-IN TV">
+
+      <img
+        src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+        alt="ALL-IN TV"
+        class="nav-logo"
+      >
+
+    </a>
+
+    <nav class="links">
+
+      <a href="index.html">Forfaits</a>
+
+      <a href="comparatif.html">Comparatif</a>
+
+      <a href="guide-installation.html" class="on">
+        Guide d’installation
+      </a>
+
+      <a href="questions.html">Questions</a>
+
+      <a href="contact.html">Contact</a>
+
+      <a href="mon-compte.html" class="account-link">
+        Mon compte
+      </a>
+
+      <a href="index.html#forfaits" class="btn btn-accent">
+        S’abonner
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<!-- CONTENU PRINCIPAL -->
+
+<main class="wrap">
+
+  <div class="page-head">
+
+    <div class="pill">INSTALLATION</div>
+
+    <h1>Guide d’installation</h1>
+
+    <p class="lead">
+      Installez et configurez votre service ALL-IN TV
+      facilement grâce à notre guide vidéo.
+    </p>
+
+  </div>
+
+  <!-- VIDEO -->
+
+  <section class="installation-video">
+
+    <div class="video-badge">
+      TUTORIEL VIDÉO
+    </div>
+
+    <h2 id="videoTitle">
+      🎬 Comment installer votre service ?
+    </h2>
+
+    <p id="videoDescription">
+      Choisissez votre langue et suivez les instructions
+      pour configurer votre service ALL-IN TV.
+    </p>
+
+    <!-- BOUTONS LANGUES -->
+
+    <div class="language-selector">
+
+      <button
+        type="button"
+        id="btnFr"
+        class="language-btn active"
+        aria-pressed="true"
+        onclick="changeLanguage('fr')"
+      >
+        🇫🇷 Français
+      </button>
+
+      <button
+        type="button"
+        id="btnEn"
+        class="language-btn"
+        aria-pressed="false"
+        onclick="changeLanguage('en')"
+      >
+        🇬🇧 English
+      </button>
+
+    </div>
+
+    <!-- LECTEUR VIDEO -->
+
+    <div class="video-player">
+
+      <video
+        id="installationVideo"
+        controls
+        playsinline
+        preload="metadata"
+        src="installation-fr.mp4"
+      >
+
+        Votre navigateur ne prend pas en charge
+        la lecture de cette vidéo.
+
+      </video>
+
+      <div id="videoError" class="video-error" role="status">
+        Cette vidéo est actuellement indisponible.
+      </div>
+
+    </div>
+
+    <div class="video-info" id="videoInfo">
+
+      🔊 Activez le son si nécessaire.
+      <br>
+      Vous pouvez mettre la vidéo en pause ou
+      l'afficher en plein écran à tout moment.
+
+    </div>
+
+  </section>
+
+  <!-- GUIDES PAR APPAREIL -->
+
+  <section class="sec">
+
+    <div class="guide">
+
+      <details>
+
+        <summary>
+          📱 Téléphone et tablette
+        </summary>
+
+        <ol>
+
+          <li>
+            Téléchargez une application compatible
+            avec votre appareil.
+          </li>
+
+          <li>
+            Ouvrez l'application et ajoutez les
+            identifiants qui vous ont été transmis.
+          </li>
+
+          <li>
+            Connectez-vous et profitez de votre service.
+          </li>
+
+        </ol>
+
+      </details>
+
+      <details>
+
+        <summary>
+          💻 Ordinateur
+        </summary>
+
+        <ol>
+
+          <li>
+            Installez un lecteur compatible
+            avec votre ordinateur.
+          </li>
+
+          <li>
+            Entrez les informations de connexion
+            fournies lors de votre activation.
+          </li>
+
+          <li>
+            Chargez votre liste de contenus.
+          </li>
+
+        </ol>
+
+      </details>
+
+      <details>
+
+        <summary>
+          📺 Téléviseur et Fire TV Stick
+        </summary>
+
+        <ol>
+
+          <li>
+            Installez une application compatible
+            avec votre téléviseur.
+          </li>
+
+          <li>
+            Ajoutez les informations de connexion
+            reçues après votre activation.
+          </li>
+
+          <li>
+            Validez et profitez de votre service
+            directement sur votre téléviseur.
+          </li>
+
+        </ol>
+
+      </details>
+
+    </div>
+
+    <!-- ASSISTANCE -->
+
+    <div class="help">
+
+      <div>
+
+        <b>
+          Un problème pendant l’installation ?
+        </b>
+
+        <span>
+          Notre équipe est disponible pour vous accompagner.
+        </span>
+
+      </div>
+
+      <a href="contact.html" class="btn btn-accent">
+        Nous contacter
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER ALL-IN TV -->
+
+<footer class="allin-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-grid">
+
+      <!-- MARQUE -->
+
+      <div>
+
+        <a href="index.html" class="footer-logo">
+          ALL-IN TV
+        </a>
+
+        <p class="footer-desc">
+          Votre divertissement, en un seul endroit.
+          Découvrez nos forfaits et profitez
+          d'une expérience simple et accessible.
+        </p>
+
+      </div>
+
+      <!-- NAVIGATION -->
+
+      <div>
+
+        <h3>Navigation</h3>
+
+        <nav class="footer-links">
+
+          <a href="index.html">Forfaits</a>
+
+          <a href="comparatif.html">Comparatif</a>
+
+          <a href="guide-installation.html">
+            Guide d'installation
+          </a>
+
+          <a href="mon-compte.html">Mon compte</a>
+
+        </nav>
+
+      </div>
+
+      <!-- ASSISTANCE -->
+
+      <div>
+
+        <h3>Assistance</h3>
+
+        <nav class="footer-links">
+
+          <a href="questions.html">
+            Questions fréquentes
+          </a>
+
+          <a href="contact.html">
+            Nous contacter
+          </a>
+
+          <a href="guide-installation.html">
+            Aide à l'installation
+          </a>
+
+        </nav>
+
+      </div>
+
+      <!-- INFORMATIONS -->
+
+      <div>
+
+        <h3>Informations</h3>
+
+        <nav class="footer-links">
+
+          <a href="index.html#forfaits">
+            Nos forfaits
+          </a>
+
+          <a href="contact.html">Activation</a>
+
+          <a href="contact.html">Renouvellement</a>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+    <!-- BAS DU FOOTER -->
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 ALL-IN TV.
+        Tous droits réservés.
+      </span>
+
+      <span>
+        Votre divertissement,
+        notre priorité.
+      </span>
+
+    </div>
+
+    <!-- AVIS DE NON-RESPONSABILITÉ -->
+
+    <p style="
+      color:#8493aa;
+      font-size:11px;
+      line-height:1.7;
+      margin-top:20px;
+      text-align:center;
+    ">
+
+      ALL-IN TV et ses fournisseurs déclinent toute
+      responsabilité concernant les contenus,
+      les interruptions et la disponibilité des
+      services tiers. Aucun contenu n’est hébergé
+      par ALL-IN TV. Aucun remboursement après
+      activation, sous réserve des lois applicables.
+
+    </p>
+
+  </div>
+
+</footer>
+
+<!-- SCRIPT VIDEO FRANCAIS / ANGLAIS -->
+
+<script>
+
+const video = document.getElementById("installationVideo");
+
+const btnFr = document.getElementById("btnFr");
+const btnEn = document.getElementById("btnEn");
+
+const videoError = document.getElementById("videoError");
+
+function changeLanguage(lang) {
+
+  video.pause();
+
+  videoError.style.display = "none";
+
+  if (lang === "fr") {
+
+    video.src = "installation-fr.mp4";
+
+    btnFr.classList.add("active");
+    btnEn.classList.remove("active");
+
+    btnFr.setAttribute("aria-pressed","true");
+    btnEn.setAttribute("aria-pressed","false");
+
+    document.getElementById("videoTitle").textContent =
+      "🎬 Comment installer votre service ?";
+
+    document.getElementById("videoDescription").textContent =
+      "Choisissez votre langue et suivez les instructions pour configurer votre service ALL-IN TV.";
+
+    document.getElementById("videoInfo").innerHTML =
+      "🔊 Activez le son si nécessaire.<br>Vous pouvez mettre la vidéo en pause ou l'afficher en plein écran.";
+
+    videoError.textContent =
+      "La vidéo française est actuellement indisponible. Essayez la version anglaise.";
+
+  } else {
+
+    video.src = "installation-en.mp4";
+
+    btnEn.classList.add("active");
+    btnFr.classList.remove("active");
+
+    btnEn.setAttribute("aria-pressed","true");
+    btnFr.setAttribute("aria-pressed","false");
+
+    document.getElementById("videoTitle").textContent =
+      "🎬 How to install your service?";
+
+    document.getElementById("videoDescription").textContent =
+      "Choose your language and follow the instructions to configure your ALL-IN TV service.";
+
+    document.getElementById("videoInfo").textContent =
+      "🔊 Turn on the sound if necessary. You can pause the video or watch it in fullscreen.";
+
+    videoError.textContent =
+      "The English video is currently unavailable. Try the French version.";
+
+  }
+
+  video.load();
+
+}
+
+video.addEventListener("error",function() {
+  videoError.style.display = "block";
+});
+
+</script>
+
+</body>
+</html>

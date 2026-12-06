@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ALL-IN TV – Paiement</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --bg: #06142a;
+  --card: #0b0b0b;
+  --accent: #287BFF;
+  --hover: #5598FF;
+  --text: #ffffff;
+  --muted: #999999;
+  --border: #242424;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at top center,
+    #0b2144 0%,
+    #07172f 48%,
+    #050d1c 100%
+  );
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  width: 180px;
+  height: auto;
+}
+
+.back {
+  font-size: 14px;
+  color: var(--muted);
+  transition: .2s;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.container {
+  max-width: 580px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #287BFF55;
+  background: #287BFF15;
+  border-radius: 30px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 29px;
+  line-height: 1.4;
+  margin: 20px 0 12px;
+}
+
+.heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 19px;
+  margin: 0 0 20px;
+}
+
+.plan-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 15px;
+  border: 1px solid var(--border);
+  background: #101010;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.plan-option:hover {
+  border-color: var(--accent);
+}
+
+.plan-option.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px #287BFF35,
+              inset 0 0 12px #287BFF10;
+}
+
+.plan-option input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.plan-info {
+  flex: 1;
+}
+
+.plan-info strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.plan-info span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.plan-price {
+  font-size: 24px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.saving {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+
+.summary {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.summary-line span:last-child {
+  color: white;
+  text-align: right;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.total-price {
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #111111;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.interac-logo {
+  background: #FFCB05;
+  color: black;
+  padding: 14px 10px;
+  font-weight: 800;
+  font-size: 16px;
+  border-radius: 7px;
+}
+
+.payment-method strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.payment-method span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.instructions {
+  color: #bcbcbc;
+  font-size: 14px;
+  line-height: 1.8;
+  padding-left: 20px;
+}
+
+.instructions li {
+  margin-bottom: 7px;
+}
+
+.payment-field {
+  background: #111111;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.field-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.field-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-value {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* BOUTONS COPIER */
+
+.copy-btn {
+  background: #287BFF15;
+  border: 1px solid #287BFF55;
+  color: var(--accent);
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: .2s;
+}
+
+.copy-btn:hover {
+  background: #287BFF30;
+}
+
+.copy-btn.copied {
+  background: #22c55e20;
+  border-color: #22c55e;
+  color: #22c55e;
+  box-shadow: 0 0 12px #22c55e25;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 17px;
+  background: var(--accent);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 22px;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--hover);
+  box-shadow: 0 0 20px #287BFF50;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+.security {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 28px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer a {
+  color: var(--accent);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 500px) {
+
+  .container {
+    margin-top: 30px;
+    padding: 0 15px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .logo {
+    width: 135px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .plan-price {
+    font-size: 21px;
+  }
+
+  .total-price {
+    font-size: 25px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <div class="header-inner">
+
+    <a href="index.html">
+      <img
+        src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+        alt="ALL-IN TV"
+        class="logo"
+      >
+    </a>
+
+    <a href="index.html#forfaits" class="back">
+      ← Retour aux forfaits
+    </a>
+
+  </div>
+
+</header>
+
+<main class="container">
+
+  <div class="heading">
+
+    <span class="pill">COMMANDE</span>
+
+    <h1>Finalisez votre abonnement</h1>
+
+    <p>
+      Vous êtes à quelques étapes de profiter
+      de votre abonnement ALL-IN TV.
+    </p>
+
+  </div>
+
+  <!-- CHOIX DU FORFAIT -->
+
+  <section class="card">
+
+    <h2>📦 Votre abonnement</h2>
+
+    <label class="plan-option selected" id="option1">
+
+      <input
+        type="radio"
+        name="connections"
+        value="1"
+        checked
+      >
+
+      <div class="plan-info">
+        <strong id="planDuration">14 mois</strong>
+        <span>1 connexion</span>
+      </div>
+
+      <div class="plan-price" id="basePrice">
+        180 $
+      </div>
+
+    </label>
+
+    <!-- OPTION 14 MOIS 2 CONNEXIONS -->
+
+    <label class="plan-option" id="option2" hidden>
+
+      <input
+        type="radio"
+        name="connections"
+        value="2"
+      >
+
+      <div class="plan-info">
+
+        <strong>14 mois</strong>
+
+        <span>2 connexions simultanées</span>
+
+        <br>
+
+        <span class="saving">
+          ÉCONOMISEZ 60 $
+        </span>
+
+      </div>
+
+      <div class="plan-price">
+        300 $
+      </div>
+
+    </label>
+
+    <!-- RÉCAPITULATIF -->
+
+    <div class="summary">
+
+      <div class="summary-line">
+        <span>Forfait sélectionné</span>
+        <span id="summaryDuration">14 mois</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Nombre de connexions</span>
+        <span id="summaryConnections">1 connexion</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Mode de paiement</span>
+        <span>Virement Interac</span>
+      </div>
+
+      <div class="total">
+
+        <span>Total à payer</span>
+
+        <span class="total-price" id="totalPrice">
+          180 $ CAD
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAIEMENT INTERAC -->
+
+  <section class="card">
+
+    <h2>💳 Mode de paiement</h2>
+
+    <div class="payment-method">
+
+      <div class="interac-logo">
+        Interac
+      </div>
+
+      <div>
+        <strong>Virement Interac</strong>
+        <span>
+          Paiement depuis votre institution bancaire
+        </span>
+      </div>
+
+    </div>
+
+    <ol class="instructions">
+
+      <li>
+        Connectez-vous à votre application bancaire.
+      </li>
+
+      <li>
+        Sélectionnez Virement Interac.
+      </li>
+
+      <li>
+        Ajoutez le destinataire indiqué ci-dessous.
+      </li>
+
+      <li>
+        Envoyez le montant exact de votre abonnement.
+      </li>
+
+      <li>
+        Ajoutez le message indiqué avec votre virement.
+      </li>
+
+    </ol>
+
+    <!-- ADRESSE INTERAC -->
+
+    <div class="payment-field">
+
+      <div class="field-label">
+        adresse du destinataire interac
+      </div>
+
+      <div class="field-content">
+
+        <span class="field-value" id="interacEmail"></span>
+
+        <button
+          type="button"
+          class="copy-btn"
+          onclick="copyValue('interacEmail', this)"
+          aria-live="polite"
+        >
+          Copier
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MONTANT -->
+
+    <div class="payment-field">
+
+      <div class="field-label">
+        Montant exact à envoyer
+      </div>
+
+      <div class="field-content">
+
+        <span class="field-value" id="paymentAmount">
+          180,00 $
+        </span>
+
+        <button
+          type="button"
+          class="copy-btn"
+          onclick="copyAmount(this)"
+          aria-live="polite"
+        >
+          Copier
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MESSAGE DU VIREMENT -->
+
+    <div class="payment-field">
+
+      <div class="field-label">
+        Message à joindre au virement
+      </div>
+
+      <div class="field-content">
+
+        <span class="field-value" id="paymentMessage">
+          14 mois - 1 connexion
+        </span>
+
+        <button
+          type="button"
+          class="copy-btn"
+          onclick="copyValue('paymentMessage', this)"
+          aria-live="polite"
+        >
+          Copier
+        </button>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn"
+      onclick="confirmPayment()"
+    >
+      J'ai effectué mon virement →
+    </button>
+
+    <p class="notice">
+      Votre abonnement sera activé après
+      réception et vérification de votre paiement.
+    </p>
+
+  </section>
+
+  <div class="security">
+
+    🔒 Aucune information bancaire demandée<br>
+
+    ⚡ Activation après vérification du paiement<br>
+
+    💬 Assistance disponible
+
+  </div>
+
+</main>
+
+<footer>
+
+  © 2026 ALL-IN TV. Tous droits réservés.
+
+  <br><br>
+
+  <a href="contact.html">
+    Besoin d'aide ? Contactez-nous
+  </a>
+
+</footer>
+
+<script>
+
+// ========================================
+// ADRESSE COURRIEL POUR LES VIREMENTS
+// ========================================
+
+const INTERAC_EMAIL = "allintv2027@gmail.com";
+
+// ========================================
+// CONFIGURATION DES FORFAITS
+// ========================================
+
+const plans = {
+
+  "3": {
+    duration: "3 mois",
+    price: 70
+  },
+
+  "7": {
+    duration: "7 mois",
+    price: 100
+  },
+
+  "14": {
+    duration: "14 mois",
+    price: 180
+  }
+
+};
+
+const params = new URLSearchParams(
+  window.location.search
+);
+
+let rawPlan =
+  params.get("forfait") ||
+  params.get("plan") ||
+  params.get("duree") ||
+  "14";
+
+let planKey = rawPlan.match(/^(3|7|14)(?!\d)/)?.[1];
+
+if (!planKey || !plans[planKey]) {
+  planKey = "14";
+}
+
+const currentPlan = plans[planKey];
+
+let connections = 1;
+let currentPrice = currentPlan.price;
+
+// ========================================
+// AFFICHAGE INITIAL
+// ========================================
+
+document.getElementById("planDuration")
+  .textContent = currentPlan.duration;
+
+document.getElementById("basePrice")
+  .textContent = currentPlan.price + " $";
+
+document.getElementById("interacEmail")
+  .textContent = INTERAC_EMAIL;
+
+// OPTION 2 CONNEXIONS UNIQUEMENT POUR 14 MOIS
+
+if (planKey === "14") {
+
+  document.getElementById("option2")
+    .hidden = false;
+
+  if (params.get("connections") === "2") {
+
+    connections = 2;
+
+    document.querySelector(
+      'input[name="connections"][value="2"]'
+    ).checked = true;
+
+  }
+
+} else {
+
+  document.getElementById("option2")
+    .hidden = true;
+
+  document.querySelector(
+    'input[name="connections"][value="2"]'
+  ).disabled = true;
+
+}
+
+// ========================================
+// MISE À JOUR DU PRIX
+// ========================================
+
+function updateCheckout() {
+
+  if (planKey !== "14") {
+    connections = 1;
+  }
+
+  currentPrice =
+    planKey === "14" && connections === 2
+    ? 300
+    : currentPlan.price;
+
+  const connectionText =
+    connections === 2
+    ? "2 connexions"
+    : "1 connexion";
+
+  document.getElementById("summaryDuration")
+    .textContent = currentPlan.duration;
+
+  document.getElementById("summaryConnections")
+    .textContent = connectionText;
+
+  document.getElementById("totalPrice")
+    .textContent = currentPrice + " $ CAD";
+
+  document.getElementById("paymentAmount")
+    .textContent = currentPrice + ",00 $";
+
+  document.getElementById("paymentMessage")
+    .textContent =
+      currentPlan.duration +
+      " - " +
+      connectionText;
+
+  document.getElementById("option1")
+    .classList.toggle(
+      "selected",
+      connections === 1
+    );
+
+  document.getElementById("option2")
+    .classList.toggle(
+      "selected",
+      connections === 2
+    );
+
+}
+
+// ========================================
+// SÉLECTION DES CONNEXIONS
+// ========================================
+
+document.querySelectorAll(
+  'input[name="connections"]'
+).forEach(function(input) {
+
+  input.addEventListener("change", function() {
+
+    connections = Number(this.value);
+
+    updateCheckout();
+
+  });
+
+});
+
+// ========================================
+// BOUTONS COPIER CORRIGÉS
+// ========================================
+
+const copyTimers = new WeakMap();
+
+async function copyText(value, button) {
+
+  value = String(value).trim();
+
+  if (!value) return;
+
+  let success = false;
+
+  // MÉTHODE MODERNE
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+      await navigator.clipboard.writeText(value);
+
+      success = true;
+
+    }
+
+  } catch (error) {
+
+    success = false;
+
+  }
+
+  // MÉTHODE DE SECOURS
+
+  if (!success) {
+
+    const textarea = document.createElement("textarea");
+
+    textarea.value = value;
+    textarea.setAttribute("readonly", "");
+
+    textarea.style.position = "fixed";
+    textarea.style.top = "0";
+    textarea.style.left = "0";
+    textarea.style.opacity = "0";
+    textarea.style.fontSize = "16px";
+
+    document.body.appendChild(textarea);
+
+    try {
+
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, value.length);
+
+      success = document.execCommand("copy");
+
+    } catch (error) {
+
+      success = false;
+
+    } finally {
+
+      textarea.remove();
+
+    }
+
+  }
+
+  // CONFIRMATION VISUELLE
+
+  if (success) {
+
+    clearTimeout(copyTimers.get(button));
+
+    button.textContent = "✓ Copié !";
+
+    button.classList.add("copied");
+
+    copyTimers.set(
+      button,
+      setTimeout(function() {
+
+        button.textContent = "Copier";
+
+        button.classList.remove("copied");
+
+      }, 2000)
+    );
+
+  } else {
+
+    window.prompt("Copiez manuellement ce texte :", value);
+
+  }
+
+}
+
+// COPIER L'ADRESSE OU LE MESSAGE
+
+function copyValue(id, button) {
+
+  const value = document.getElementById(id)
+    .textContent.trim();
+
+  copyText(value, button);
+
+}
+
+// COPIER LE MONTANT SANS LE SIGNE $
+
+function copyAmount(button) {
+
+  copyText(currentPrice.toFixed(2), button);
+
+}
+
+// ========================================
+// CONFIRMATION DU VIREMENT
+// ========================================
+
+function confirmPayment() {
+
+  if (!INTERAC_EMAIL) {
+
+    alert("Le paiement Interac n'est pas encore configuré.");
+
+    return;
+
+  }
+
+  const contactParams = new URLSearchParams({
+
+    forfait: currentPlan.duration,
+
+    connexions: String(connections),
+
+    montant: String(currentPrice),
+
+    paiement: "interac",
+
+    statut: "virement-declare"
+
+  });
+
+  window.location.href =
+    "contact.html?" + contactParams.toString();
+
+}
+
+updateCheckout();
+
+</script>
+
+</body>
+</html>

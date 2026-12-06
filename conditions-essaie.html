@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Conditions de l'essai gratuit | ALL-IN TV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ======================================
+       ALL-IN TV - PAGE CONDITIONS
+       ====================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #050b16;
+      color: #f5f8ff;
+      font-family: "Inter", sans-serif;
+    }
+
+    .trial-page {
+      width: min(1020px, calc(100% - 36px));
+      margin: 42px auto 65px;
+    }
+
+    /* EN-TÊTE */
+
+    .trial-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .trial-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 15px;
+      border: 1px solid rgba(67, 142, 255, .35);
+      border-radius: 50px;
+      background: rgba(40, 123, 255, .09);
+      color: #80b8ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+    }
+
+    .trial-header h1 {
+      max-width: 780px;
+      margin: 0 auto 13px;
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(22px, 3.2vw, 34px);
+      line-height: 1.4;
+      letter-spacing: -.6px;
+    }
+
+    .trial-header h1 span {
+      color: #65a9ff;
+    }
+
+    .trial-header p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #a9bbd4;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    /* RÉSUMÉ */
+
+    .trial-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .trial-stat {
+      padding: 18px 12px;
+      border: 1px solid #203c5f;
+      border-radius: 13px;
+      background: linear-gradient(
+        145deg,
+        #0e2039,
+        #091629
+      );
+      text-align: center;
+    }
+
+    .trial-stat strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #65a9ff;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .trial-stat span {
+      color: #b5c7de;
+      font-size: 11px;
+    }
+
+    /* CARTES */
+
+    .trial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      align-items: stretch;
+    }
+
+    .trial-card {
+      min-width: 0;
+      padding: 23px;
+      border: 1px solid #203c5f;
+      border-radius: 15px;
+      background: linear-gradient(
+        155deg,
+        #0d1d34,
+        #091527
+      );
+      transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .trial-card:hover {
+      border-color: #367bd1;
+      box-shadow: 0 0 20px rgba(40, 123, 255, .08);
+    }
+
+    .trial-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 17px;
+    }
+
+    .card-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(40, 123, 255, .35);
+      border-radius: 9px;
+      background: rgba(40, 123, 255, .12);
+      color: #80b8ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-heading h2 {
+      margin: 0;
+      color: #f5f8ff;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .trial-card p {
+      margin: 0 0 13px;
+      color: #b8c9de;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .trial-card ul,
+    .trial-card ol {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .trial-card li {
+      margin-bottom: 9px;
+      padding-left: 3px;
+      color: #c1d0e4;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .trial-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .trial-card li::marker {
+      color: #65a9ff;
+    }
+
+    .trial-card strong {
+      color: #f1f7ff;
+      font-weight: 600;
+    }
+
+    /* TABLEAU */
+
+    .trial-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 1px solid #244362;
+      border-radius: 11px;
+    }
+
+    .trial-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .trial-table th {
+      padding: 14px;
+      background: #122c4b;
+      color: #a9d0ff;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .trial-table td {
+      padding: 14px;
+      border-top: 1px solid #203b5e;
+      color: #c7d7e9;
+      line-height: 1.5;
+    }
+
+    .trial-table tbody tr:nth-child(even) {
+      background: rgba(40, 123, 255, .045);
+    }
+
+    .trial-table td:first-child {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .trial-subtitle {
+      margin: 0 0 13px;
+      color: #9dcaff;
+      font-size: 14px;
+    }
+
+    /* BOUTONS PREMIUM */
+
+    .trial-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .trial-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 15px 24px;
+      border-radius: 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+    }
+
+    .trial-actions a:focus-visible {
+      outline: 2px solid #9ac8ff;
+      outline-offset: 4px;
+    }
+
+    .trial-primary {
+      color: #ffffff;
+      background: linear-gradient(
+        135deg,
+        #3489ff,
+        #1766e5
+      );
+      border: 1px solid #579bff;
+      box-shadow:
+        0 5px 18px rgba(40, 123, 255, .22),
+        inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+
+    .trial-primary:hover {
+      background: linear-gradient(
+        135deg,
+        #4596ff,
+        #287bff
+      );
+      box-shadow:
+        0 8px 25px rgba(40, 123, 255, .32);
+      transform: translateY(-2px);
+    }
+
+    .trial-secondary {
+      color: #d5e6fa;
+      background: #10213a;
+      border: 1px solid #35557b;
+    }
+
+    .trial-secondary:hover {
+      color: #ffffff;
+      background: #172e4d;
+      border-color: #579bff;
+      transform: translateY(-2px);
+    }
+
+    .trial-btn-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .trial-btn-arrow {
+      transition: transform .25s ease;
+    }
+
+    .trial-primary:hover .trial-btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .trial-note {
+      max-width: 780px;
+      margin: 20px auto 0;
+      color: #8fa4c0;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 720px) {
+      .trial-page {
+        margin: 26px auto 50px;
+      }
+
+      .trial-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trial-card.full {
+        grid-column: auto;
+      }
+
+      .trial-card {
+        padding: 19px;
+      }
+
+      .trial-actions {
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .trial-actions a {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trial-card,
+      .trial-actions a,
+      .trial-btn-arrow {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU PRINCIPAL -->
+
+  <header class="nav">
+    <div class="wrap nav-in">
+
+      <a href="index.html" class="logo">
+  <img
+    src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+    alt="ALL-IN TV"
+    class="nav-logo"
+  >
+</a>
+
+      <nav class="links">
+        <a href="index.html">Forfaits</a>
+        <a href="comparatif.html">Comparatif</a>
+        <a href="guide-installation.html">
+          Guide d'installation
+        </a>
+        <a href="questions.html">Questions</a>
+        <a href="contact.html">Contact</a>
+
+        <a href="index.html#forfaits" class="btn btn-accent">
+          S'abonner
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- PAGE ESSAI GRATUIT -->
+
+  <main class="trial-page">
+
+    <!-- TITRE -->
+
+    <div class="trial-header">
+
+      <span class="trial-label">
+        ALL-IN TV · ESSAI GRATUIT
+      </span>
+
+      <h1>
+        Découvrez notre service
+        <span>pendant 24 heures.</span>
+      </h1>
+
+      <p>
+        Profitez d'un accès gratuit pour découvrir
+        notre service IPTV. Consultez les conditions
+        et informations utiles avant votre activation.
+      </p>
+
+    </div>
+
+    <!-- INFORMATIONS RAPIDES -->
+
+    <div class="trial-stats">
+
+      <div class="trial-stat">
+        <strong>24 H</strong>
+        <span>Durée de l'essai</span>
+      </div>
+
+      <div class="trial-stat">
+        <strong>0 $</strong>
+        <span>Aucun paiement</span>
+      </div>
+
+      <div class="trial-stat">
+        <strong>1</strong>
+        <span>Connexion habituelle</span>
+      </div>
+
+      <div class="trial-stat">
+        <strong>0</strong>
+        <span>Engagement</span>
+      </div>
+
+    </div>
+
+    <!-- SECTIONS -->
+
+    <div class="trial-grid">
+
+      <!-- 01 CONDITIONS PRINCIPALES -->
+
+      <section class="trial-card">
+
+        <div class="card-heading">
+          <span class="card-number">01</span>
+          <h2>Conditions principales</h2>
+        </div>
+
+        <ul>
+          <li>
+            <strong>Durée :</strong>
+            24 heures exactes à partir du moment
+            où les identifiants sont envoyés/activés.
+          </li>
+
+          <li>
+            <strong>Prix :</strong>
+            100 % gratuit.
+          </li>
+
+          <li>
+            <strong>Carte bancaire :</strong>
+            Aucune demandée (ni PayPal,
+            ni coordonnées de paiement).
+          </li>
+
+          <li>
+            <strong>Engagement :</strong>
+            Aucun. L'accès s'arrête automatiquement
+            après 24 h. Rien à résilier.
+          </li>
+
+          <li>
+            <strong>Nombre d'essais :</strong>
+            Généralement 1 seul essai
+            par personne ou par foyer.
+          </li>
+
+          <li>
+            <strong>Connexions :</strong>
+            Souvent limité à 1 appareil pendant
+            le test (parfois 2 selon le service).
+          </li>
+
+          <li>
+            <strong>Contenu :</strong>
+            Accès complet (ou quasi-complet)
+            aux chaînes en direct,
+            VOD, films et séries.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- 02 FONCTIONNEMENT -->
+
+      <section class="trial-card">
+
+        <div class="card-heading">
+          <span class="card-number">02</span>
+          <h2>Comment ça se passe généralement</h2>
+        </div>
+
+        <ol>
+          <li>
+            Tu contactes le service
+            (souvent via WhatsApp).
+          </li>
+
+          <li>
+            Tu indiques ton appareil :
+            Smart TV, Fire Stick, Android, etc.
+          </li>
+
+          <li>
+            Tu reçois tes identifiants :
+            Xtream Codes ou lien M3U.
+          </li>
+
+          <li>
+            Tu testes pendant 24 h.
+          </li>
+
+          <li>
+            À la fin, l'accès s'éteint tout seul.
+            Tu décides librement de t'abonner ou non.
+          </li>
+        </ol>
+
+      </section>
+
+      <!-- 03 VÉRIFICATIONS -->
+
+      <section class="trial-card">
+
+        <div class="card-heading">
+          <span class="card-number">03</span>
+          <h2>Ce qu'il faut vérifier pendant les 24 h</h2>
+        </div>
+
+        <ul>
+          <li>
+            Stabilité le soir (heures de pointe).
+          </li>
+          <li>
+            Qualité d'image (HD/4K).
+          </li>
+          <li>
+            Rapidité du zapping.
+          </li>
+          <li>
+            Présence de tes chaînes préférées.
+          </li>
+          <li>
+            Fonctionnement de la VOD et
+            du guide des programmes (EPG).
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- 04 OPTIONS SUPPLÉMENTAIRES -->
+
+      <section class="trial-card">
+
+        <div class="card-heading">
+          <span class="card-number">04</span>
+          <h2>Options supplémentaires courantes</h2>
+        </div>
+
+        <p>
+          Voici les options et formules multi-appareils
+          proposées par de nombreux services IPTV.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Connexions supplémentaires :</strong>
+            utilisation de plusieurs appareils
+            en même temps.
+          </li>
+
+          <li>
+            <strong>VOD / Films & Séries :</strong>
+            catalogue élargi ou premium,
+            parfois inclus, parfois en option.
+          </li>
+
+          <li>
+            <strong>Replay / Catch-up :</strong>
+            programmes des derniers jours
+            (7 jours, 14 jours ou plus).
+          </li>
+
+          <li>
+            <strong>Qualité 4K / UHD :</strong>
+            chaînes et contenus en ultra
+            haute définition.
+          </li>
+
+          <li>
+            <strong>Pack Sport :</strong>
+            chaînes sportives premium,
+            ligues et compétitions.
+          </li>
+
+          <li>
+            <strong>Contenu Adulte :</strong>
+            option séparée, activable ou non.
+          </li>
+
+          <li>
+            <strong>EPG avancé :</strong>
+            guide des programmes plus complet
+            et précis.
+          </li>
+
+          <li>
+            <strong>Multi-pays / Bouquets :</strong>
+            chaînes de pays ou langues
+            supplémentaires.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- 05 MULTI-APPAREILS -->
+
+      <section class="trial-card full">
+
+        <div class="card-heading">
+          <span class="card-number">05</span>
+          <h2>
+            Options pour plusieurs appareils
+            ou utilisateurs
+          </h2>
+        </div>
+
+        <p>
+          La plupart des services IPTV proposent
+          des <strong>connexions simultanées</strong>,
+          c'est-à-dire le nombre d'appareils
+          pouvant regarder en même temps.
+        </p>
+
+        <div class="trial-table-wrap">
+
+          <table class="trial-table">
+
+            <thead>
+              <tr>
+                <th>Connexions</th>
+                <th>Usage typique</th>
+                <th>Prix approximatif</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>1 connexion</td>
+                <td>1 seul appareil à la fois</td>
+                <td>Prix de base</td>
+              </tr>
+
+              <tr>
+                <td>2 connexions</td>
+                <td>Couple / 2 pièces</td>
+                <td>+20 à 40 %</td>
+              </tr>
+
+              <tr>
+                <td>3 connexions</td>
+                <td>Famille (salon + chambres)</td>
+                <td>+40 à 70 %</td>
+              </tr>
+
+              <tr>
+                <td>5 connexions</td>
+                <td>
+                  Famille nombreuse
+                  ou plusieurs foyers
+                </td>
+                <td>+80 à 120 %</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <h3 class="trial-subtitle">
+          Points importants
+        </h3>
+
+        <ul>
+          <li>
+            Une connexion correspond à un appareil
+            qui regarde <strong>en même temps</strong>.
+          </li>
+
+          <li>
+            Tu peux installer le service sur autant
+            d'appareils que tu veux, mais tu ne peux
+            regarder simultanément qu'avec le nombre
+            de connexions achetées.
+          </li>
+
+          <li>
+            Certains services proposent aussi des
+            <strong>comptes séparés</strong>
+            avec leurs propres identifiants,
+            mais c'est plus rare et généralement
+            plus cher.
+          </li>
+        </ul>
+
+      </section>
+
+    </div>
+
+    <!-- BOUTONS PREMIUM -->
+
+    <div class="trial-actions">
+
+      <!-- COMMENCER L'ESSAI -->
+
+      <a
+        href="contact.html?forfait=essai-gratuit"
+        class="trial-primary"
+      >
+
+        <svg
+          class="trial-btn-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m13 2-3 8h7l-6 12 1-9H5l8-11z"/>
+        </svg>
+
+        <span>Commencer mon essai gratuit</span>
+
+        <svg
+          class="trial-btn-icon trial-btn-arrow"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"/>
+          <path d="m12 5 7 7-7 7"/>
+        </svg>
+
+      </a>
+
+      <!-- RETOUR AUX FORFAITS -->
+
+      <a
+        href="index.html#forfaits"
+        class="trial-secondary"
+      >
+
+        <svg
+          class="trial-btn-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5"/>
+          <path d="m12 19-7-7 7-7"/>
+        </svg>
+
+        <span>Retour aux forfaits</span>
+
+      </a>
+
+    </div>
+
+    <p class="trial-note">
+      Les options et les tarifs supplémentaires présentés
+      sont indicatifs et peuvent varier selon le service
+      et le forfait choisi.
+    </p>
+
+  </main>
+
+</body>
+</html>

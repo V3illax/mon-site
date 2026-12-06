@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL-IN TV – Forfaits</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* HERO - GRAND LOGO CENTRE SOUS LE HEADER */
+
+.hero {
+  display:flex;
+  justify-content:center;
+  padding:0 0 35px;
+}
+
+.hero-content {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  gap:0;
+}
+
+.hero-logo {
+  display:block;
+  width:420px;
+  max-width:90%;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 25px;
+}
+
+.hero-text {
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  text-align:center;
+}
+
+.hero .lead {
+  max-width:780px;
+  margin:20px auto 0;
+  color:#e4efff;
+  font-size:17px;
+  font-weight:500;
+  line-height:1.85;
+  text-shadow:0 0 15px rgba(40,123,255,.22);
+}
+
+/* HEADER */
+
+header.nav {
+  position:relative;
+  z-index:100;
+  width:100%;
+  height:64px !important;
+  min-height:64px !important;
+  padding:0 !important;
+  background:linear-gradient(180deg,#03101f,#030c18);
+  border-bottom:1px solid rgba(40,123,255,.15);
+  box-sizing:border-box;
+}
+
+header.nav .nav-in {
+  width:100%;
+  max-width:1200px;
+  height:64px !important;
+  min-height:64px !important;
+  margin:0 auto;
+  padding:0 18px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px;
+  box-sizing:border-box;
+}
+
+header.nav .logo {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  height:48px;
+  line-height:0;
+}
+
+header.nav .nav-logo {
+  display:block;
+  width:145px !important;
+  height:48px !important;
+  object-fit:contain;
+  object-position:left center;
+}
+
+header.nav .links {
+  display:flex !important;
+  flex:1;
+  height:64px !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:22px !important;
+}
+
+header.nav .links a {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  color:#d7deea;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+
+header.nav .links a:hover {
+  color:#ffffff;
+}
+
+header.nav .links a.on {
+  color:#ffffff;
+}
+
+header.nav .links a.on::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:3px;
+  border-radius:10px;
+  background:#287BFF;
+  box-shadow:0 0 10px rgba(40,123,255,.55);
+}
+
+header.nav .links a.account-link {
+  color:#65A9FF;
+  font-weight:700;
+}
+
+header.nav .links a.btn-accent {
+  width:92px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border-radius:9px;
+  background:linear-gradient(180deg,#3f93ff,#287bff);
+  color:#ffffff;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid rgba(120,180,255,.45);
+  box-shadow:0 8px 18px rgba(40,123,255,.20);
+  box-sizing:border-box;
+}
+
+header.nav .links a.btn-accent:hover {
+  background:linear-gradient(180deg,#5aa4ff,#3489ff);
+  transform:translateY(-1px);
+}
+
+/* FORFAITS */
+
+#forfaits .plans {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  max-width:900px;
+  margin:0 auto;
+  align-items:stretch;
+}
+
+#forfaits .plan {
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  min-height:0;
+  height:100%;
+  margin:0;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+
+#forfaits .plan-name {
+  font-size:21px;
+}
+
+#forfaits .cost {
+  font-size:34px;
+}
+
+#forfaits .plan .feat {
+  margin-bottom:14px;
+}
+
+#forfaits .plan > .btn {
+  margin-top:auto;
+}
+
+.trial-plan .plan-name,
+.trial-plan .cost {
+  color:#65a9ff;
+}
+
+/* BADGES */
+
+.flag {
+  display:inline-flex;
+  align-self:flex-start;
+}
+
+/* ÉCLAIRS */
+
+.electric-canvas {
+  position:absolute;
+  top:-20px;
+  left:-20px;
+  width:calc(100% + 40px);
+  height:calc(100% + 40px);
+  pointer-events:none;
+  z-index:5;
+}
+
+.plan.selected,
+.plan.hot.selected {
+  border-color:#287BFF;
+  background:#071326;
+  box-shadow:
+    0 0 10px rgba(40,123,255,.35),
+    0 0 25px rgba(40,123,255,.15);
+}
+
+/* PRIX ET ÉCONOMIES */
+
+.plan .per strong,
+.plan .per b {
+  color:#65a9ff;
+}
+
+.month-saving {
+  display:block;
+  margin-top:5px;
+  color:#65a9ff;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* MULTI-CONNEXIONS */
+
+.multi-section {
+  margin-top:34px;
+}
+
+.multi {
+  position:relative;
+  max-width:900px;
+  margin:0 auto;
+  padding:28px;
+  overflow:hidden;
+  border:1px solid rgba(40,123,255,.42);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at top right,rgba(40,123,255,.13),transparent 48%),
+    linear-gradient(145deg,#0d1d34,#071326);
+  box-shadow:0 10px 35px rgba(0,0,0,.16);
+}
+
+.multi-header {
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+}
+
+.multi-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border:1px solid rgba(40,123,255,.4);
+  border-radius:12px;
+  background:rgba(40,123,255,.12);
+  color:#78b5ff;
+}
+
+.multi-icon svg {
+  width:23px;
+  height:23px;
+}
+
+.multi-eyebrow {
+  display:block;
+  margin:1px 0 7px;
+  color:#78b5ff;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+
+.multi h2 {
+  margin:0 0 8px;
+  color:#fff;
+  font-size:21px;
+  line-height:1.35;
+}
+
+.multi-intro {
+  max-width:700px;
+  margin:0;
+  color:#aebfd5;
+  font-size:13px;
+  line-height:1.75;
+}
+
+.multi-options {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:23px;
+}
+
+.multi-option {
+  min-width:0;
+  padding:18px;
+  border:1px solid #244365;
+  border-radius:13px;
+  background:rgba(13,31,54,.78);
+  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+
+.multi-option:hover {
+  border-color:#438fff;
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(40,123,255,.10);
+}
+
+.multi-option-featured {
+  border-color:rgba(40,123,255,.65);
+  background:linear-gradient(145deg,rgba(20,57,104,.75),rgba(9,23,42,.9));
+}
+
+.multi-option-number {
+  display:inline-block;
+  margin-bottom:10px;
+  color:#65a9ff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.8px;
+}
+
+.multi-option h3 {
+  margin:0 0 8px;
+  color:#f5f8ff;
+  font-size:14px;
+}
+
+.multi-option p {
+  margin:0;
+  color:#aebfd5;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.multi-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid rgba(112,153,201,.18);
+}
+
+.multi-note {
+  max-width:590px;
+  margin:0;
+  color:#91a8c5;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.multi-note strong {
+  color:#c8ddf8;
+}
+
+.multi-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  flex-shrink:0;
+  min-height:46px;
+  padding:12px 19px;
+  border:1px solid #579bff;
+  border-radius:10px;
+  background:linear-gradient(135deg,#3489ff,#1766e5);
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 5px 16px rgba(40,123,255,.2);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+
+.multi-cta:hover {
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,#4596ff,#287bff);
+  box-shadow:0 8px 22px rgba(40,123,255,.3);
+}
+
+.multi-cta svg {
+  width:15px;
+  height:15px;
+}
+
+.multi-cta:focus-visible {
+  outline:2px solid #9ac8ff;
+  outline-offset:4px;
+}
+
+/* NAVIGATION MON COMPTE */
+
+.links a.account-link {
+  color:#65a9ff;
+  font-weight:700;
+}
+
+.links a.account-link:hover {
+  color:#fff;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  .hero {
+    padding-top:0;
+  }
+
+  .hero-content {
+    gap:0;
+  }
+
+  .hero-logo {
+    width:300px;
+    max-width:90%;
+    margin:0 auto 20px;
+  }
+
+  .hero h1 {
+    font-size:clamp(26px,6vw,36px);
+  }
+
+  .hero .lead {
+    font-size:14px;
+  }
+
+  header.nav {
+    height:auto !important;
+    min-height:64px !important;
+  }
+
+  header.nav .nav-in {
+    height:auto !important;
+    min-height:64px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    gap:5px;
+    padding:5px 12px 9px !important;
+  }
+
+  header.nav .logo {
+    height:42px;
+  }
+
+  header.nav .nav-logo {
+    width:135px !important;
+    height:42px !important;
+  }
+
+  header.nav .links {
+    width:100%;
+    height:auto !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    gap:4px 13px !important;
+  }
+
+  header.nav .links a {
+    height:30px;
+    font-size:11px;
+  }
+
+  header.nav .links a.on::after {
+    height:2px;
+  }
+
+  header.nav .links a.btn-accent {
+    width:82px;
+    height:32px;
+    min-height:32px;
+  }
+
+  #forfaits .plans {
+    grid-template-columns:minmax(0,1fr);
+    max-width:440px;
+    gap:18px;
+  }
+
+  #forfaits .plan {
+    padding:20px;
+  }
+
+  .multi {
+    padding:20px;
+  }
+
+  .multi-options {
+    grid-template-columns:1fr;
+  }
+
+  .multi-footer {
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .multi-cta {
+    width:100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .multi-option,
+  .multi-cta {
+    transition:none;
+  }
+}
+
+/* TITRE FORFAITS */
+
+.hero h1 {
+  color:#FFFFFF !important;
+}
+
+.hero h1 .accent {
+  color:#287BFF !important;
+}
+
+/* CORRECTION AFFICHAGE GRAND LOGO */
+
+.hero .hero-content > img.hero-logo {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:520px !important;
+  max-width:90% !important;
+  min-width:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  margin:0 auto 25px !important;
+  flex-shrink:0 !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+
+@media(max-width:700px) {
+  .hero .hero-content > img.hero-logo {
+    width:330px !important;
+    max-width:90% !important;
+  }
+}
+
+/* BOX 14 MOIS - STYLE MARKETING PREMIUM */
+
+#forfaits .plan.plan-14 {
+  border:1px solid rgba(40,123,255,.75);
+  background:
+    radial-gradient(ellipse at top,rgba(40,123,255,.16),transparent 65%),
+    #0b1422;
+  box-shadow:0 0 18px rgba(40,123,255,.13);
+}
+
+#forfaits .plan-14 .flag {
+  color:#ffffff;
+  background:linear-gradient(135deg,#3489ff,#0755d9);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.8px;
+  padding:7px 12px;
+  border-radius:6px;
+  box-shadow:0 0 12px rgba(40,123,255,.3);
+}
+
+#forfaits .plan-14 .plan-name {
+  font-size:27px;
+  font-weight:800;
+  color:#ffffff;
+  text-shadow:0 0 12px rgba(40,123,255,.35);
+}
+
+#forfaits .plan-14 .plan-line {
+  font-size:14px;
+  font-weight:600;
+  color:#a9ceff;
+}
+
+#forfaits .plan-14 .cost {
+  font-size:42px;
+  font-weight:800;
+  color:#65a9ff;
+  text-shadow:0 0 15px rgba(40,123,255,.35);
+}
+
+#forfaits .plan-14 .per {
+  font-size:14px;
+  font-weight:600;
+  color:#dceaff;
+}
+
+#forfaits .plan-14 .per b {
+  display:inline-block;
+  color:#65a9ff;
+  font-size:16px;
+  font-weight:800;
+  margin-top:5px;
+}
+
+#forfaits .plan-14 .month-saving {
+  font-size:13px;
+  color:#8fc2ff;
+  font-weight:800;
+}
+
+#forfaits .plan-14 .feat {
+  margin-top:8px;
+}
+
+#forfaits .plan-14 .feat > div {
+  font-size:14px;
+  font-weight:700;
+  color:#f0f6ff;
+  margin-bottom:9px;
+  line-height:1.35;
+}
+
+#forfaits .plan-14 .feat > div::before {
+  content:"✓";
+  color:#65a9ff;
+  font-weight:900;
+  font-size:17px;
+  margin-right:9px;
+}
+
+#forfaits .plan-14 > .btn {
+  font-size:14px;
+  font-weight:800;
+  background:linear-gradient(135deg,#459aff,#0755d9);
+  border:1px solid #65a9ff;
+  box-shadow:0 5px 20px rgba(40,123,255,.3);
+  transition:.25s ease;
+}
+
+#forfaits .plan-14 > .btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 0 22px rgba(40,123,255,.55);
+}
+
+@media(max-width:700px) {
+  #forfaits .plan-14 .plan-name {
+    font-size:25px;
+  }
+
+  #forfaits .plan-14 .cost {
+    font-size:38px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="nav">
+  <div class="wrap nav-in">
+
+    <a href="index.html" class="logo" aria-label="ALL-IN TV">
+      <img
+        src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+        alt="ALL-IN TV"
+        class="nav-logo"
+      >
+    </a>
+
+    <nav class="links">
+      <a href="index.html" class="on">Forfaits</a>
+      <a href="comparatif.html">Comparatif</a>
+      <a href="guide-installation.html">Guide d’installation</a>
+      <a href="questions.html">Questions</a>
+      <a href="contact.html">Contact</a>
+      <a href="mon-compte.html" class="account-link">Mon compte</a>
+      <a href="index.html#forfaits" class="btn btn-accent">S’abonner</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- PRÉSENTATION -->
+
+<section class="wrap hero">
+
+  <div class="hero-content">
+
+    <!-- GRAND LOGO CENTRÉ -->
+
+    <img
+      src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
+      alt="Logo ALL-IN TV"
+      class="hero-logo"
+    >
+
+    <div class="hero-text">
+
+      <div class="pill">FORFAITS</div>
+
+      <h1>
+        Un seul service.<br>
+        <span class="accent">Choisissez votre durée.</span>
+      </h1>
+
+      <p class="lead">
+        Un service IPTV regroupe les chaînes traditionnelles et les plateformes de contenu les plus populaires en un seul endroit, accessible facilement via Internet.
+        Chaque forfait comprend tout.
+        La seule différence, c’est la durée.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FORFAITS -->
+
+<section class="wrap" id="forfaits">
+
+  <div class="plans">
+
+    <!-- ESSAI GRATUIT -->
+
+    <div
+      class="plan trial-plan"
+      tabindex="0"
+      role="button"
+      aria-pressed="false"
+      aria-label="Essai gratuit de 24 heures"
+    >
+
+      <div>
+        <div class="plan-name">Essai gratuit</div>
+        <div class="plan-line">
+          Découvrez notre service pendant 24 heures.
+        </div>
+      </div>
+
+      <div class="cost">GRATUIT</div>
+
+      <div class="per">24 heures · 0 $</div>
+
+      <div class="feat">
+        <div>Découvrez notre service IPTV</div>
+        <div>Testez la qualité de diffusion</div>
+        <div>Explorez les fonctionnalités</div>
+        <div>Essai de 24 heures</div>
+      </div>
+
+      <a href="conditions-essaie.html" class="btn btn-accent">
+        Commencer l'essai
+      </a>
+
+    </div>
+
+    <!-- 3 MOIS -->
+
+    <div
+      class="plan"
+      tabindex="0"
+      role="button"
+      aria-pressed="false"
+      aria-label="Forfait 3 mois"
+    >
+
+      <div>
+        <div class="plan-name">3 mois</div>
+        <div class="plan-line">Sans long engagement.</div>
+      </div>
+
+      <div class="cost">70 $</div>
+
+      <div class="per">
+        ≈ 23,33 $ / mois · prix de base
+      </div>
+
+      <div class="feat">
+        <div>4000+ chaînes en direct</div>
+        <div>7 000+ films et séries</div>
+        <div>Sport et événements à la carte</div>
+        <div>1 connexion</div>
+      </div>
+
+      <a href="checkout.html?plan=3" class="btn btn-ghost">
+        Choisir 3 mois
+      </a>
+
+    </div>
+
+    <!-- 7 MOIS -->
+
+    <div
+      class="plan"
+      tabindex="0"
+      role="button"
+      aria-pressed="false"
+      aria-label="Forfait 7 mois"
+    >
+
+      <span class="flag">1 MOIS OFFERT</span>
+
+      <div>
+        <div class="plan-name">7 mois</div>
+        <div class="plan-line">
+          Payez 6 mois, profitez de 7.
+        </div>
+      </div>
+
+      <div class="cost">100 $</div>
+
+      <div class="per">
+        ≈ 14,29 $ / mois
+        <br>
+        <b>Économisez 38,8 %</b>
+        <span class="month-saving">
+          9,05 $ de moins par mois
+        </span>
+      </div>
+
+      <div class="feat">
+        <div>4000+ chaînes en direct</div>
+        <div>7 000+ films et séries</div>
+        <div>Sport et événements à la carte</div>
+        <div>1 connexion</div>
+      </div>
+
+      <a href="checkout.html?plan=7" class="btn btn-ghost">
+        Choisir 7 mois
+      </a>
+
+    </div>
+
+    <!-- 14 MOIS - OFFRE PREMIUM -->
+
+    <div
+      class="plan hot plan-14"
+      tabindex="0"
+      role="button"
+      aria-pressed="false"
+      aria-label="Forfait 14 mois"
+    >
+
+      <span class="flag">⚡ 2 MOIS OFFERTS</span>
+
+      <div>
+        <div class="plan-name">14 MOIS</div>
+        <div class="plan-line">
+          Payez 12 mois, profitez de 14 mois !
+        </div>
+      </div>
+
+      <div class="cost">180 $</div>
+
+      <div class="per">
+        Seulement 12,86 $ / mois
+        <br>
+        <b>ÉCONOMISEZ 44,9 %</b>
+        <span class="month-saving">
+          10,48 $ de moins par mois
+        </span>
+      </div>
+
+      <div class="feat">
+        <div>4000+ chaînes en direct</div>
+        <div>7 000+ films et séries</div>
+        <div>Sport et événements à la carte</div>
+        <div>1, 2 ou 3 connexions</div>
+      </div>
+
+      <a href="checkout.html?plan=14" class="btn btn-accent">
+        PROFITER DE L'OFFRE
+      </a>
+
+    </div>
+
+  </div>
+
+  <p class="fine">
+    Économies calculées par rapport au tarif mensuel du forfait 3 mois.
+  </p>
+
+</section>
+
+<!-- PLUSIEURS APPAREILS / UTILISATEURS -->
+
+<section class="wrap multi-section">
+
+  <div class="multi">
+
+    <div class="multi-header">
+
+      <div class="multi-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="13" height="16" rx="2"/>
+          <path d="M8 17h3"/>
+          <rect x="17" y="8" width="4" height="8" rx="1"/>
+        </svg>
+      </div>
+
+      <div class="multi-heading-copy">
+
+        <span class="multi-eyebrow">OPTION MULTI-CONNEXIONS</span>
+
+        <h2>Plusieurs appareils ou utilisateurs ?</h2>
+
+        <p class="multi-intro">
+          Vous souhaitez profiter du service sur plusieurs écrans ?
+          Découvrez les possibilités et contactez-nous pour trouver
+          la configuration adaptée à vos besoins.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="multi-options">
+
+      <article class="multi-option">
+        <span class="multi-option-number">01</span>
+        <h3>Plusieurs appareils</h3>
+        <p>
+          Installez l'application sur plusieurs appareils compatibles
+          et retrouvez votre service sur vos différents écrans.
+        </p>
+      </article>
+
+      <article class="multi-option multi-option-featured">
+        <span class="multi-option-number">02</span>
+        <h3>Connexions simultanées</h3>
+        <p>
+          Regardez sur plusieurs appareils en même temps,
+          selon le nombre de connexions prévu dans votre forfait.
+        </p>
+      </article>
+
+      <article class="multi-option">
+        <span class="multi-option-number">03</span>
+        <h3>Plusieurs utilisateurs</h3>
+        <p>
+          Besoin d'une solution pour votre famille ou votre foyer ?
+          Contactez-nous pour connaître les configurations disponibles.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="multi-footer">
+
+      <p class="multi-note">
+        <strong>À savoir :</strong> installer le service sur plusieurs appareils
+        ne signifie pas pouvoir regarder sur tous en même temps.
+        Le nombre de lectures simultanées dépend du forfait choisi.
+      </p>
+
+      <a href="contact.html?forfait=plusieurs-connexions" class="multi-cta">
+        Nous contacter
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <path d="M5 12h14"/>
+          <path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INFORMATIONS -->
+
+<section class="wrap">
+
+  <div class="cards">
+
+    <div class="card">
+      <h3><span class="emoji">💳</span>Paiement</h3>
+      <p>Les instructions arrivent avec votre commande.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">⚡</span>Activation</h3>
+      <p>Vos accès arrivent par courriel en 30 à 45 minutes.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🔄</span>Renouvellement</h3>
+      <p>Mêmes identifiants : le nouveau temps s’ajoute au vôtre.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">📲</span>Installation</h3>
+      <p>Chaque appareil, étape par étape, dans le guide.</p>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+<!-- FOOTER -->
+
+<footer class="allin-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-grid">
+
+      <div>
+        <a href="index.html" class="footer-logo">ALL-IN TV</a>
+        <p class="footer-desc">
+          Votre divertissement, en un seul endroit.
+          Découvrez nos forfaits et profitez d'une expérience
+          simple et accessible.
+        </p>
+      </div>
+
+      <div>
+        <h3>Navigation</h3>
+        <nav class="footer-links">
+          <a href="index.html">Forfaits</a>
+          <a href="comparatif.html">Comparatif</a>
+          <a href="guide-installation.html">Guide d'installation</a>
+          <a href="mon-compte.html">Mon compte</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3>Assistance</h3>
+        <nav class="footer-links">
+          <a href="questions.html">Questions fréquentes</a>
+          <a href="contact.html">Nous contacter</a>
+          <a href="guide-installation.html">Aide à l'installation</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3>Informations</h3>
+        <nav class="footer-links">
+          <a href="index.html#forfaits">Nos forfaits</a>
+          <a href="contact.html">Activation</a>
+          <a href="contact.html">Renouvellement</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ALL-IN TV. Tous droits réservés.</span>
+      <span>Votre divertissement, notre priorité.</span>
+    </div>
+
+    <p class="footer-disclaimer">
+      ALL-IN TV et ses fournisseurs déclinent toute responsabilité concernant
+      les contenus, les interruptions et la disponibilité des services tiers.
+      Aucun contenu n’est hébergé par ALL-IN TV.
+      Aucun remboursement après activation, sous réserve des lois applicables.
+    </p>
+
+  </div>
+
+</footer>
+
+<!-- ANIMATION ÉLECTRIQUE -->
+
+<script>
+(() => {
+
+  const cards = [...document.querySelectorAll('.plan')];
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  const random = (min,max) => min + Math.random() * (max-min);
+
+  let active = null;
+  let frame = null;
+  let bolts = [];
+  let nextStrike = 0;
+
+  cards.forEach(card => {
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'electric-canvas';
+    canvas.setAttribute('aria-hidden','true');
+    card.appendChild(canvas);
+
+    card.addEventListener('click',event => {
+      if (event.target.closest('a')) return;
+      selectCard(card);
+    });
+
+    card.addEventListener('keydown',event => {
+      if (event.target !== card) return;
+
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectCard(card);
+      }
+    });
+
+  });
+
+  function selectCard(card) {
+
+    cards.forEach(item => {
+
+      const selected = item === card;
+
+      item.classList.toggle('selected',selected);
+      item.setAttribute('aria-pressed',String(selected));
+
+      const canvas = item.querySelector('.electric-canvas');
+      const ctx = canvas.getContext('2d');
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    });
+
+    active = card;
+    bolts = [];
+    nextStrike = 0;
+
+    if (frame !== null) cancelAnimationFrame(frame);
+
+    frame = requestAnimationFrame(render);
+
+  }
+
+  function setup(canvas) {
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
+
+    const width = Math.round(rect.width*dpr);
+    const height = Math.round(rect.height*dpr);
+
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    return {ctx,width:rect.width,height:rect.height};
+
+  }
+
+  function perimeterPoint(w,h,distance) {
+
+    const margin = 20;
+    const width = Math.max(1,w-margin*2);
+    const height = Math.max(1,h-margin*2);
+    const perimeter = 2*(width+height);
+
+    let d = ((distance%perimeter)+perimeter)%perimeter;
+
+    if (d < width) return {x:margin+d,y:margin};
+
+    d -= width;
+
+    if (d < height) return {x:w-margin,y:margin+d};
+
+    d -= height;
+
+    if (d < width) return {x:w-margin-d,y:h-margin};
+
+    d -= width;
+
+    return {x:margin,y:h-margin-d};
+
+  }
+
+  function jagged(start,end,roughness=.19) {
+
+    let points = [start,end];
+
+    const distance = Math.hypot(
+      end.x-start.x,
+      end.y-start.y
+    );
+
+    let displacement = Math.min(15,distance*roughness);
+
+    for (let level=0;level<5;level++) {
+
+      const next = [points[0]];
+
+      for (let i=0;i<points.length-1;i++) {
+
+        const a = points[i];
+        const b = points[i+1];
+
+        const dx = b.x-a.x;
+        const dy = b.y-a.y;
+        const length = Math.hypot(dx,dy)||1;
+        const offset = random(-displacement,displacement);
+
+        next.push({
+          x:(a.x+b.x)/2-(dy/length)*offset,
+          y:(a.y+b.y)/2+(dx/length)*offset
+        });
+
+        next.push(b);
+
+      }
+
+      points = next;
+      displacement *= .53;
+
+    }
+
+    return points;
+
+  }
+
+  function createBolt(w,h,time,secondary=false) {
+
+    const margin = 20;
+    const perimeter = 2*(
+      Math.max(1,w-margin*2)+
+      Math.max(1,h-margin*2)
+    );
+
+    const startDistance = random(0,perimeter);
+    const travel = random(35,Math.min(160,perimeter*.25));
+    const direction = Math.random()<.5?-1:1;
+
+    const start = perimeterPoint(w,h,startDistance);
+    const end = perimeterPoint(w,h,startDistance+travel*direction);
+
+    const path = jagged(start,end);
+    const branches = [];
+
+    for (let i=3;i<path.length-3;i++) {
+
+      if (Math.random()>.10) continue;
+
+      const point = path[i];
+      const prev = path[i-1];
+      const next = path[i+1];
+
+      const angle = Math.atan2(
+        next.y-prev.y,
+        next.x-prev.x
+      );
+
+      const branchDirection = Math.random()<.5?-1:1;
+      const branchAngle = angle+branchDirection*random(.45,1.35);
+      const length = random(8,30);
+
+      branches.push(jagged(point,{
+        x:point.x+Math.cos(branchAngle)*length,
+        y:point.y+Math.sin(branchAngle)*length
+      },.13));
+
+    }
+
+    return {
+      path,
+      branches,
+      born:time,
+      life:random(70,150),
+      strength:secondary?.55:1,
+      seed:random(0,100)
+    };
+
+  }
+
+  function stroke(ctx,points,width,color,blur=0) {
+
+    ctx.beginPath();
+    ctx.moveTo(points[0].x,points[0].y);
+
+    for (let i=1;i<points.length;i++) {
+      ctx.lineTo(points[i].x,points[i].y);
+    }
+
+    ctx.lineJoin='round';
+    ctx.lineCap='round';
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.shadowColor='#008cff';
+    ctx.shadowBlur=blur;
+    ctx.stroke();
+
+  }
+
+  function drawBolt(ctx,bolt,time) {
+
+    const age = (time-bolt.born)/bolt.life;
+    if (age>=1) return;
+
+    const pulse = Math.sin(age*Math.PI*5+bolt.seed)>-.5?1:.3;
+    const fade = Math.pow(1-age,.45);
+    const alpha = Math.max(0,fade*pulse*bolt.strength);
+
+    ctx.save();
+    ctx.globalAlpha=alpha;
+
+    stroke(ctx,bolt.path,13,'rgba(0,85,255,.15)',22);
+    stroke(ctx,bolt.path,6,'rgba(0,140,255,.38)',12);
+    stroke(ctx,bolt.path,2.2,'#36b8ff',5);
+    stroke(ctx,bolt.path,.85,'#f1fcff',2);
+
+    for (const branch of bolt.branches) {
+      stroke(ctx,branch,3,'rgba(0,125,255,.22)',7);
+      stroke(ctx,branch,.85,'rgba(95,200,255,.85)',3);
+      stroke(ctx,branch,.35,'rgba(240,252,255,.85)');
+    }
+
+    const first = bolt.path[0];
+    const last = bolt.path[bolt.path.length-1];
+
+    for (const point of [first,last]) {
+
+      const glow = ctx.createRadialGradient(
+        point.x,point.y,0,
+        point.x,point.y,12
+      );
+
+      glow.addColorStop(0,'rgba(230,250,255,.75)');
+      glow.addColorStop(.2,'rgba(55,165,255,.3)');
+      glow.addColorStop(1,'rgba(0,80,255,0)');
+
+      ctx.fillStyle=glow;
+      ctx.beginPath();
+      ctx.arc(point.x,point.y,12,0,Math.PI*2);
+      ctx.fill();
+
+    }
+
+    ctx.restore();
+
+  }
+
+  function render(time) {
+
+    if (!active || document.hidden) {
+      frame=null;
+      return;
+    }
+
+    const canvas = active.querySelector('.electric-canvas');
+    const {ctx,width,height} = setup(canvas);
+
+    ctx.clearRect(0,0,width,height);
+
+    if (reducedMotion.matches) {
+      frame=null;
+      return;
+    }
+
+    if (time>=nextStrike) {
+
+      const count = Math.random()<.28
+        ? Math.floor(random(3,6))
+        : Math.floor(random(1,3));
+
+      for (let i=0;i<count;i++) {
+        bolts.push(createBolt(width,height,time,i>0));
+      }
+
+      nextStrike = time+random(90,340);
+
+    }
+
+    bolts = bolts.filter(
+      bolt=>time-bolt.born<bolt.life
+    );
+
+    for (const bolt of bolts) {
+      drawBolt(ctx,bolt,time);
+    }
+
+    frame = requestAnimationFrame(render);
+
+  }
+
+  document.addEventListener('visibilitychange',()=>{
+
+    if (document.hidden) {
+
+      if (frame!==null) cancelAnimationFrame(frame);
+      frame=null;
+
+    } else if (active && frame===null) {
+
+      frame=requestAnimationFrame(render);
+
+    }
+
+  });
+
+  reducedMotion.addEventListener('change',()=>{
+
+    if (active && frame===null) {
+      frame=requestAnimationFrame(render);
+    }
+
+  });
+
+})();
+</script>
+
+</body>
+</html>
