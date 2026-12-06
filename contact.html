@@ -5,12 +5,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>ALL-IN TV – Contact</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 
 <style>
+
+/* =========================================
+   HEADER ALL-IN TV
+========================================= */
+
 header.nav {
   position:relative;
   z-index:100;
@@ -118,9 +125,12 @@ header.nav .links a.btn-accent:hover {
   transform:translateY(-1px);
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media(max-width:700px) {
+
   header.nav {
     height:auto !important;
     min-height:64px !important;
@@ -165,9 +175,12 @@ header.nav .links a.btn-accent:hover {
     width:82px;
     height:32px;
   }
+
 }
 
-/* CONTACT */
+/* =========================================
+   CONTACT
+========================================= */
 
 .contact-form {
   max-width:650px;
@@ -213,6 +226,31 @@ header.nav .links a.btn-accent:hover {
   cursor:pointer;
 }
 
+/* CONFIRMATION */
+
+.form-status {
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  border-radius:10px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.form-status.success {
+  display:block;
+  color:#8be9ad;
+  background:rgba(40,180,100,.10);
+  border:1px solid rgba(40,180,100,.35);
+}
+
+.form-status.error {
+  display:block;
+  color:#ff9999;
+  background:rgba(255,60,60,.10);
+  border:1px solid rgba(255,60,60,.35);
+}
+
 /* TITRE */
 
 .page-head {
@@ -245,6 +283,7 @@ header.nav .links a.btn-accent:hover {
 }
 
 @media(max-width:700px) {
+
   .contact-form {
     width:100%;
   }
@@ -253,39 +292,58 @@ header.nav .links a.btn-accent:hover {
   .contact-form textarea {
     font-size:14px;
   }
+
 }
+
 </style>
+
 </head>
 
 <body>
 
-<!-- HEADER -->
+<!-- =========================================
+     HEADER
+========================================= -->
 
 <header class="nav">
+
   <div class="wrap nav-in">
 
     <a href="index.html" class="logo">
+
       <img
         src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
         alt="ALL-IN TV"
         class="nav-logo"
       >
+
     </a>
 
     <nav class="links">
+
       <a href="index.html">Forfaits</a>
+
       <a href="comparatif.html">Comparatif</a>
+
       <a href="guide-installation.html">Guide d’installation</a>
+
       <a href="questions.html">Questions</a>
+
       <a href="contact.html" class="on">Contact</a>
+
       <a href="mon-compte.html" class="account-link">Mon compte</a>
+
       <a href="index.html#forfaits" class="btn btn-accent">S’abonner</a>
+
     </nav>
 
   </div>
+
 </header>
 
-<!-- CONTENU PRINCIPAL -->
+<!-- =========================================
+     CONTENU PRINCIPAL
+========================================= -->
 
 <main class="wrap">
 
@@ -307,20 +365,32 @@ header.nav .links a.btn-accent:hover {
   <section class="sec">
 
     <form
+      id="contactForm"
       class="form contact-form"
-      action="https://formsubmit.co/allintv2027@gmail.com"
+      action="https://formspree.io/f/mpprzkbv"
       method="POST"
     >
 
-      <!-- CONFIGURATION EMAIL -->
+      <input
+        type="hidden"
+        name="_subject"
+        value="Nouveau message - ALL-IN TV"
+      >
 
-      <input type="hidden" name="_subject" value="Nouveau message - ALL-IN TV">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_honey" style="display:none">
+      <!-- PROTECTION ANTI-SPAM -->
+
+      <input
+        type="text"
+        name="_gotcha"
+        style="display:none"
+        tabindex="-1"
+        autocomplete="off"
+      >
 
       <!-- NOM -->
 
       <label for="nom">
+
         Nom
 
         <input
@@ -331,11 +401,13 @@ header.nav .links a.btn-accent:hover {
           placeholder="Votre nom"
           required
         >
+
       </label>
 
       <!-- COURRIEL -->
 
       <label for="courriel">
+
         Courriel
 
         <input
@@ -346,11 +418,13 @@ header.nav .links a.btn-accent:hover {
           placeholder="Votre adresse courriel"
           required
         >
+
       </label>
 
       <!-- MESSAGE -->
 
       <label for="message">
+
         Message
 
         <textarea
@@ -359,16 +433,29 @@ header.nav .links a.btn-accent:hover {
           placeholder="Comment pouvons-nous vous aider ?"
           required
         ></textarea>
+
       </label>
 
       <!-- BOUTON -->
 
       <button
+        id="submitButton"
         type="submit"
         class="btn btn-accent"
       >
+
         Envoyer le message
+
       </button>
+
+      <!-- MESSAGE DE CONFIRMATION -->
+
+      <div
+        id="formStatus"
+        class="form-status"
+        role="status"
+        aria-live="polite"
+      ></div>
 
     </form>
 
@@ -376,7 +463,9 @@ header.nav .links a.btn-accent:hover {
 
 </main>
 
-<!-- FOOTER -->
+<!-- =========================================
+     FOOTER
+========================================= -->
 
 <footer class="allin-footer">
 
@@ -384,7 +473,10 @@ header.nav .links a.btn-accent:hover {
 
     <div class="footer-grid">
 
+      <!-- MARQUE -->
+
       <div>
+
         <a href="index.html" class="footer-logo">
           ALL-IN TV
         </a>
@@ -394,40 +486,68 @@ header.nav .links a.btn-accent:hover {
           Découvrez nos forfaits et profitez
           d'une expérience simple et accessible.
         </p>
+
       </div>
 
+      <!-- NAVIGATION -->
+
       <div>
+
         <h3>Navigation</h3>
 
         <nav class="footer-links">
+
           <a href="index.html">Forfaits</a>
+
           <a href="comparatif.html">Comparatif</a>
+
           <a href="guide-installation.html">Guide d'installation</a>
+
           <a href="mon-compte.html">Mon compte</a>
+
         </nav>
+
       </div>
 
+      <!-- ASSISTANCE -->
+
       <div>
+
         <h3>Assistance</h3>
 
         <nav class="footer-links">
+
           <a href="questions.html">Questions fréquentes</a>
+
           <a href="contact.html">Nous contacter</a>
+
           <a href="guide-installation.html">Aide à l'installation</a>
+
         </nav>
+
       </div>
 
+      <!-- INFORMATIONS -->
+
       <div>
+
         <h3>Informations</h3>
 
         <nav class="footer-links">
+
           <a href="index.html#forfaits">Nos forfaits</a>
+
           <a href="contact.html">Activation</a>
+
           <a href="contact.html">Renouvellement</a>
+
         </nav>
+
       </div>
 
     </div>
+
+    <!-- BAS DU FOOTER -->
 
     <div class="footer-bottom">
 
@@ -443,6 +563,8 @@ header.nav .links a.btn-accent:hover {
 
     </div>
 
+    <!-- AVIS -->
+
     <p style="
       color:#8493aa;
       font-size:11px;
@@ -450,17 +572,83 @@ header.nav .links a.btn-accent:hover {
       margin-top:20px;
       text-align:center;
     ">
+
       ALL-IN TV et ses fournisseurs déclinent toute
       responsabilité concernant les contenus,
       les interruptions et la disponibilité des
       services tiers. Aucun contenu n’est hébergé
       par ALL-IN TV. Aucun remboursement après
       activation, sous réserve des lois applicables.
+
     </p>
 
   </div>
 
 </footer>
+
+<!-- =========================================
+     ENVOI DU FORMULAIRE
+========================================= -->
+
+<script>
+
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const submitButton = document.getElementById("submitButton");
+
+contactForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Envoi en cours...";
+
+  formStatus.className = "form-status";
+  formStatus.textContent = "";
+
+  try {
+
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: new FormData(contactForm),
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (response.ok) {
+
+      formStatus.className = "form-status success";
+
+      formStatus.textContent =
+        "Votre message a bien été envoyé ! Notre équipe vous répondra dès que possible.";
+
+      contactForm.reset();
+
+    } else {
+
+      formStatus.className = "form-status error";
+
+      formStatus.textContent =
+        "Impossible d'envoyer votre message. Vérifiez la configuration du formulaire et réessayez.";
+
+    }
+
+  } catch (error) {
+
+    formStatus.className = "form-status error";
+
+    formStatus.textContent =
+      "Une erreur de connexion est survenue. Veuillez réessayer.";
+
+  }
+
+  submitButton.disabled = false;
+  submitButton.textContent = "Envoyer le message";
+
+});
+
+</script>
 
 </body>
 </html>
