@@ -134,8 +134,9 @@ header.nav .nav-links a.btn-accent:hover {
 }
 
 
-/* ---------- Navigation : mobile ---------- */
-@media(max-width:700px) {
+/* ---------- Navigation : tablette (menu empilé) ----------
+   Sans cette règle, les 7 liens dépassent de l'écran entre 701 et 900 px. */
+@media(max-width:900px) {
 
   header.nav {
     height:auto !important;
@@ -151,15 +152,6 @@ header.nav .nav-links a.btn-accent:hover {
     padding:5px 12px 9px !important;
   }
 
-  header.nav .logo {
-    height:42px;
-  }
-
-  header.nav .nav-logo {
-    width:135px !important;
-    height:42px !important;
-  }
-
   header.nav .links,
   header.nav .nav-links {
     width:100%;
@@ -167,6 +159,20 @@ header.nav .nav-links a.btn-accent:hover {
     flex-wrap:wrap !important;
     justify-content:center !important;
     gap:4px 13px !important;
+  }
+
+}
+
+/* ---------- Navigation : mobile ---------- */
+@media(max-width:700px) {
+
+  header.nav .logo {
+    height:42px;
+  }
+
+  header.nav .nav-logo {
+    width:135px !important;
+    height:42px !important;
   }
 
   header.nav .links a,
@@ -185,6 +191,39 @@ header.nav .nav-links a.btn-accent:hover {
     width:82px;
     height:32px;
     min-height:32px;
+  }
+
+}
+
+/* =========================================================
+   Correctifs responsive (mobile)
+========================================================= */
+@media(max-width:700px) {
+
+  /* index.html : style.css force 2 colonnes avec !important, ce qui
+     empêchait la règle mobile de la page d'empiler les forfaits. */
+  #forfaits .plans {
+    grid-template-columns:minmax(0,1fr) !important;
+    max-width:440px !important;
+    gap:18px !important;
+  }
+
+  /* index.html : le texte d'intro touchait les bords de l'écran
+     (.hero remet le padding horizontal de .wrap à 0). */
+  .hero .hero-text {
+    padding:0 16px;
+  }
+
+  /* comparatif.html : le bandeau "Comparatif des forfaits" remontait sous
+     le menu (padding haut réduit à 40 px alors que .page-head a -50 px de marge). */
+  main.comparison-page {
+    padding-top:65px;
+  }
+
+  /* mon-compte.html : les champs (width:100% + padding, sans border-box)
+     dépassaient de la carte. */
+  #authForm input {
+    box-sizing:border-box;
   }
 
 }
