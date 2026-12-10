@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forfaits IPTV ALL-IN TV – Essai gratuit 24 h, 3, 7 et 14 mois</title>
+<title>Abonnement IPTV ALL-IN TV – Essai gratuit 24 h, forfaits 3, 7 et 14 mois</title>
 <meta name="description" content="Choisissez votre forfait ALL-IN TV : essai gratuit de 24 heures, 3 mois à 70 $, 7 mois à 100 $ ou 14 mois à 180 $, avec plus de 4000 chaînes en direct, des films et des séries.">
-<meta property="og:title" content="Forfaits IPTV ALL-IN TV – Essai gratuit 24 h, 3, 7 et 14 mois">
+<meta property="og:title" content="Abonnement IPTV ALL-IN TV – Essai gratuit 24 h, forfaits 3, 7 et 14 mois">
 <meta property="og:description" content="Choisissez votre forfait ALL-IN TV : essai gratuit de 24 heures, 3 mois à 70 $, 7 mois à 100 $ ou 14 mois à 180 $, avec plus de 4000 chaînes en direct, des films et des séries.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
@@ -549,6 +549,127 @@
   }
 }
 
+
+.multi h2 .nw {
+  white-space:nowrap;
+}
+
+.hero h1 .nw {
+  white-space:nowrap;
+}
+
+/* ACCUEIL - FORFAITS : TEXTES DES BOÎTES PLUS GRANDS ET PLUS GRAS
+   Boutons « Commencer l'essai », « Choisir 3 mois », « Choisir 7 mois » : 11 px -> 16 px.
+   Titres des boîtes (.plan-name, maintenant des h3) : 21 px -> 26 px, graisse 700 -> 800.
+   Prix (.cost) : 34 px -> 42 px. Durée / prix mensuel (.per) : 11 px -> 14 px.
+   Contenu inclus (.feat) : 11 px -> 15 px, graisse 600.
+   La boîte 14 mois, déjà mise en avant, garde ses tailles. Portée : #forfaits seulement. */
+#forfaits h3.plan-name {
+  margin:0;
+}
+#forfaits .plan:not(.plan-14) .plan-name {
+  font-size:26px;
+  font-weight:800;
+  line-height:1.25;
+}
+#forfaits .plan:not(.plan-14) .cost {
+  font-size:42px;
+}
+#forfaits .plan:not(.plan-14) .per {
+  font-size:14px;
+  font-weight:600;
+}
+#forfaits .plan:not(.plan-14) .feat {
+  font-size:15px;
+  font-weight:600;
+}
+#forfaits .plan:not(.plan-14) > .btn {
+  font-size:16px;
+  font-weight:800;
+  min-height:46px;
+  padding:12px 16px;
+}
+@media(max-width:700px) {
+  #forfaits .plan:not(.plan-14) .plan-name {
+    font-size:24px;
+  }
+  #forfaits .plan:not(.plan-14) .cost {
+    font-size:38px;
+  }
+}
+
+
+/* ACCUEIL - FORFAITS : TRACÉ DE CIRCUIT ÉLECTRIQUE AU SURVOL / FOCUS
+   SVG superposé (créé par le script « circuit-trace » plus bas), inset 0, pointer-events none :
+   aucun décalage de mise en page, les boutons restent cliquables, rien ne dépasse de la boîte.
+   Piste statique discrète + impulsion lumineuse qui parcourt le périmètre (~1,8 s par tour)
+   + petits nœuds de jonction. prefers-reduced-motion : tracé statique, sans animation. */
+#forfaits .plan > .circuit-trace {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:4;
+  overflow:hidden;
+  border-radius:15px;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+#forfaits .plan:hover > .circuit-trace,
+#forfaits .plan:focus-within > .circuit-trace {
+  opacity:1;
+}
+#forfaits .circuit-trace .ct-base {
+  fill:none;
+  stroke:#65A9FF;
+  stroke-opacity:.28;
+  stroke-width:1.2;
+  vector-effect:non-scaling-stroke;
+}
+#forfaits .circuit-trace .ct-flow {
+  fill:none;
+  stroke:#9FCBFF;
+  stroke-width:2;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:9 91;
+  filter:drop-shadow(0 0 3px rgba(101,169,255,.85));
+}
+#forfaits .plan:hover .circuit-trace .ct-flow,
+#forfaits .plan:focus-within .circuit-trace .ct-flow {
+  animation:ct-run 1.8s linear infinite;
+}
+#forfaits .circuit-trace .ct-node {
+  fill:#0b1a30;
+  stroke:#65A9FF;
+  stroke-width:1.2;
+  vector-effect:non-scaling-stroke;
+}
+#forfaits .plan:hover .circuit-trace .ct-node,
+#forfaits .plan:focus-within .circuit-trace .ct-node {
+  animation:ct-node 1.8s ease-in-out infinite;
+}
+#forfaits .circuit-trace .ct-node:nth-of-type(2n) { animation-delay:.45s; }
+#forfaits .circuit-trace .ct-node:nth-of-type(3n) { animation-delay:.9s; }
+@keyframes ct-run {
+  to { stroke-dashoffset:-100; }
+}
+@keyframes ct-node {
+  0%,100% { stroke-opacity:.55; fill:#0b1a30; }
+  50% { stroke-opacity:1; fill:#3d86ff; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #forfaits .circuit-trace .ct-flow,
+  #forfaits .circuit-trace .ct-node {
+    animation:none !important;
+  }
+  #forfaits .circuit-trace .ct-flow {
+    stroke-dasharray:none;
+    stroke-opacity:.7;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -600,8 +721,8 @@
       <div class="pill">FORFAITS</div>
 
       <h1>
-        Un seul service.<br>
-        <span class="accent">Choisissez votre durée.</span>
+        Abonnement IPTV <span class="nw">ALL&#8209;IN&nbsp;TV</span>.<br>
+        <span class="accent">Un seul service, choisissez votre durée.</span>
       </h1>
 
       <p class="lead">
@@ -633,7 +754,7 @@
     >
 
       <div>
-        <div class="plan-name">Essai gratuit</div>
+        <h3 class="plan-name">Essai gratuit ALL-IN TV</h3>
         <div class="plan-line">
           Découvrez notre service pendant 24 heures.
         </div>
@@ -667,7 +788,7 @@
     >
 
       <div>
-        <div class="plan-name">3 mois</div>
+        <h3 class="plan-name">Abonnement 3 mois</h3>
         <div class="plan-line">Sans long engagement.</div>
       </div>
 
@@ -703,7 +824,7 @@
       <span class="flag">1 MOIS OFFERT</span>
 
       <div>
-        <div class="plan-name">7 mois</div>
+        <h3 class="plan-name">Abonnement 7 mois</h3>
         <div class="plan-line">
           Payez 6 mois, profitez de 7.
         </div>
@@ -746,7 +867,7 @@
       <span class="flag">⚡ 2 MOIS OFFERTS</span>
 
       <div>
-        <div class="plan-name">14 MOIS</div>
+        <h3 class="plan-name">Abonnement 14 mois</h3>
         <div class="plan-line">
           Payez 12 mois, profitez de 14 mois !
         </div>
@@ -805,7 +926,7 @@
 
         <span class="multi-eyebrow">OPTION MULTI-CONNEXIONS</span>
 
-        <h2>Plusieurs appareils ou utilisateurs ?</h2>
+        <h2>Abonnement IPTV <span class="nw">ALL&#8209;IN&nbsp;TV</span> : plusieurs appareils ou utilisateurs&nbsp;?</h2>
 
         <p class="multi-intro">
           Vous souhaitez profiter du service sur plusieurs écrans ?
@@ -1307,6 +1428,68 @@
 
   });
 
+})();
+</script>
+
+<!-- TRACÉ DE CIRCUIT ÉLECTRIQUE DES BOÎTES FORFAITS (survol / focus) -->
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const cards = [...document.querySelectorAll('#forfaits .plan')];
+  if (!cards.length) return;
+
+  const el = (name, attrs) => {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
+
+  // Rectangle arrondi, départ au milieu du bord haut, sens horaire.
+  function roundedRect(x, y, w, h, r) {
+    const mx = x + w / 2;
+    return `M${mx} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r}` +
+      ` V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h}` +
+      ` H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r}` +
+      ` V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} H${mx}`;
+  }
+
+  function draw(card, svg) {
+    const w = card.clientWidth, h = card.clientHeight;
+    if (!w || !h) return;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    const inset = 3, r = 13;
+    const d = roundedRect(inset, inset, w - inset * 2, h - inset * 2, r);
+    for (const cls of ['ct-base', 'ct-flow']) {
+      const p = el('path', { d, class: cls, pathLength: 100 });
+      svg.appendChild(p);
+    }
+
+    // Petites dérivations façon circuit imprimé, vers l'intérieur, terminées par un nœud.
+    const stub = 14;
+    const spots = [
+      [w * 0.22, inset, 0, 1],          // bord haut
+      [w - inset, h * 0.30, -1, 0],     // bord droit
+      [w * 0.72, h - inset, 0, -1],     // bord bas
+      [inset, h * 0.68, 1, 0]           // bord gauche
+    ];
+    spots.forEach(([sx, sy, dx, dy]) => {
+      const ex = sx + dx * stub, ey = sy + dy * stub;
+      svg.appendChild(el('line', { x1: sx, y1: sy, x2: ex, y2: ey, class: 'ct-base' }));
+      svg.appendChild(el('circle', { cx: sx, cy: sy, r: 2.2, class: 'ct-node' }));
+      svg.appendChild(el('circle', { cx: ex, cy: ey, r: 3, class: 'ct-node' }));
+    });
+  }
+
+  cards.forEach(card => {
+    const svg = el('svg', { class: 'circuit-trace', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: 'none' });
+    card.appendChild(svg);
+    draw(card, svg);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => draw(card, svg)).observe(card);
+    }
+  });
 })();
 </script>
 
