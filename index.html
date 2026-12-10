@@ -599,11 +599,14 @@
 }
 
 
-/* ACCUEIL - FORFAITS : TRACÉ DE CIRCUIT ÉLECTRIQUE AU SURVOL / FOCUS
-   SVG superposé (créé par le script « circuit-trace » plus bas), inset 0, pointer-events none :
-   aucun décalage de mise en page, les boutons restent cliquables, rien ne dépasse de la boîte.
-   Piste statique discrète + impulsion lumineuse qui parcourt le périmètre (~1,8 s par tour)
-   + petits nœuds de jonction. prefers-reduced-motion : tracé statique, sans animation. */
+/* ACCUEIL - FORFAITS : CIRCUIT ÉLECTRIQUE « SPARKY » AU SURVOL / FOCUS
+   SVG superposé (script « circuit-trace » plus bas), inset 0, overflow hidden, pointer-events none :
+   rien ne dépasse de la boîte, les boutons restent cliquables.
+   - courant lumineux (cœur blanc-bleu + halo <= 6 px) : 1 s par tour (avant 1,8 s)
+   - flashs plus vifs toutes les ~2,6 s
+   - étincelles / petits éclairs en zigzag aux nœuds, délais décalés
+   - micro-étincelles ramifiées partant du tracé vers l'intérieur
+   Les animations ne tournent qu'au survol / focus-within. prefers-reduced-motion : statique. */
 #forfaits .plan > .circuit-trace {
   position:absolute;
   inset:0;
@@ -614,7 +617,7 @@
   overflow:hidden;
   border-radius:15px;
   opacity:0;
-  transition:opacity .25s ease;
+  transition:opacity .2s ease;
 }
 #forfaits .plan:hover > .circuit-trace,
 #forfaits .plan:focus-within > .circuit-trace {
@@ -623,50 +626,160 @@
 #forfaits .circuit-trace .ct-base {
   fill:none;
   stroke:#65A9FF;
-  stroke-opacity:.28;
+  stroke-opacity:.32;
   stroke-width:1.2;
   vector-effect:non-scaling-stroke;
 }
+#forfaits .circuit-trace .ct-glow {
+  fill:none;
+  stroke:#4d9bff;
+  stroke-width:5;
+  stroke-linecap:round;
+  stroke-opacity:.55;
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:11 89;
+  filter:blur(2.5px);
+}
 #forfaits .circuit-trace .ct-flow {
   fill:none;
-  stroke:#9FCBFF;
-  stroke-width:2;
+  stroke:#f2f8ff;
+  stroke-width:2.2;
   stroke-linecap:round;
   vector-effect:non-scaling-stroke;
-  stroke-dasharray:9 91;
-  filter:drop-shadow(0 0 3px rgba(101,169,255,.85));
+  stroke-dasharray:11 89;
+  filter:drop-shadow(0 0 3px #8cc2ff) drop-shadow(0 0 6px rgba(64,140,255,.9));
 }
 #forfaits .plan:hover .circuit-trace .ct-flow,
-#forfaits .plan:focus-within .circuit-trace .ct-flow {
-  animation:ct-run 1.8s linear infinite;
+#forfaits .plan:focus-within .circuit-trace .ct-flow,
+#forfaits .plan:hover .circuit-trace .ct-glow,
+#forfaits .plan:focus-within .circuit-trace .ct-glow {
+  animation:ct-run 1s linear infinite, ct-flash 2.6s ease-in-out infinite;
 }
 #forfaits .circuit-trace .ct-node {
   fill:#0b1a30;
-  stroke:#65A9FF;
+  stroke:#8cc2ff;
   stroke-width:1.2;
   vector-effect:non-scaling-stroke;
 }
 #forfaits .plan:hover .circuit-trace .ct-node,
 #forfaits .plan:focus-within .circuit-trace .ct-node {
-  animation:ct-node 1.8s ease-in-out infinite;
+  animation:ct-node 1.3s ease-in-out infinite;
 }
-#forfaits .circuit-trace .ct-node:nth-of-type(2n) { animation-delay:.45s; }
-#forfaits .circuit-trace .ct-node:nth-of-type(3n) { animation-delay:.9s; }
+#forfaits .circuit-trace .ct-spark,
+#forfaits .circuit-trace .ct-micro {
+  fill:none;
+  stroke:#f2f8ff;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  opacity:0;
+  filter:drop-shadow(0 0 3px #9ccaff) drop-shadow(0 0 6px rgba(64,140,255,.8));
+}
+#forfaits .plan:hover .circuit-trace .ct-spark,
+#forfaits .plan:focus-within .circuit-trace .ct-spark {
+  animation:ct-spark 2.2s ease-out infinite;
+  animation-delay:var(--d,0s);
+}
+#forfaits .plan:hover .circuit-trace .ct-micro,
+#forfaits .plan:focus-within .circuit-trace .ct-micro {
+  animation:ct-micro 3s ease-out infinite;
+  animation-delay:var(--d,0s);
+}
 @keyframes ct-run {
   to { stroke-dashoffset:-100; }
 }
+@keyframes ct-flash {
+  0%,72%,100% { opacity:1; }
+  76% { opacity:.45; }
+  79% { opacity:1; }
+  82% { opacity:.6; }
+  85% { opacity:1; }
+}
 @keyframes ct-node {
-  0%,100% { stroke-opacity:.55; fill:#0b1a30; }
-  50% { stroke-opacity:1; fill:#3d86ff; }
+  0%,100% { stroke-opacity:.6; fill:#0b1a30; }
+  50% { stroke-opacity:1; fill:#bcdcff; }
+}
+@keyframes ct-spark {
+  0%,55%,100% { opacity:0; }
+  58% { opacity:1; }
+  62% { opacity:.25; }
+  66% { opacity:1; }
+  74% { opacity:.8; }
+  80% { opacity:0; }
+}
+@keyframes ct-micro {
+  0%,35%,100% { opacity:0; }
+  38% { opacity:.95; }
+  42% { opacity:.2; }
+  46% { opacity:.85; }
+  56% { opacity:0; }
 }
 @media(prefers-reduced-motion:reduce) {
   #forfaits .circuit-trace .ct-flow,
-  #forfaits .circuit-trace .ct-node {
+  #forfaits .circuit-trace .ct-glow,
+  #forfaits .circuit-trace .ct-node,
+  #forfaits .circuit-trace .ct-spark,
+  #forfaits .circuit-trace .ct-micro {
     animation:none !important;
   }
-  #forfaits .circuit-trace .ct-flow {
+  #forfaits .circuit-trace .ct-flow,
+  #forfaits .circuit-trace .ct-glow {
     stroke-dasharray:none;
-    stroke-opacity:.7;
+    stroke-opacity:.75;
+  }
+  #forfaits .circuit-trace .ct-spark,
+  #forfaits .circuit-trace .ct-micro {
+    opacity:.7;
+  }
+}
+
+/* ACCUEIL - H1 SUR 2 LIGNES MAXIMUM (desktop)
+   La 2e ligne « Un seul service, choisissez votre durée. » passait à la ligne (h1 limité à 850 px
+   par .hero-text). On élargit le h1 seul (jusqu'à 1140 px, sans dépasser la largeur de la page)
+   et on réduit légèrement sa taille : 48 px -> clamp(34px, 3.9vw, 44px). Mobile inchangé. */
+@media(min-width:701px) {
+  .hero .hero-text > h1 {
+    font-size:clamp(34px, 3.9vw, 44px);
+    width:min(1140px, calc(100vw - 64px));
+    max-width:none;
+    margin-left:50%;
+    transform:translateX(-50%);
+  }
+}
+
+
+/* ACCUEIL - BOÎTE 14 MOIS MISE EN AVANT
+   Avant : bordure 1px rgba(40,123,255,.75), titre 27 px, prix 42 px, badge « ⚡ 2 MOIS OFFERTS ».
+   Après : bordure 2px #4d9bff + halo. Pas d'agrandissement par scale : les gouttières de la grille
+   ne font que 14 px, un scale réduirait l'espace entre les boîtes à ~2 px,
+   titre 30 px (desktop) / 28 px, prix 50 px (desktop) / 46 px, badge existant renforcé
+   avec la mention « MEILLEURE OFFRE ». */
+#forfaits .plan.plan-14 {
+  border:2px solid #4d9bff;
+  box-shadow:
+    0 0 0 1px rgba(101,169,255,.35),
+    0 0 26px rgba(40,123,255,.28),
+    inset 0 0 22px rgba(40,123,255,.10);
+}
+#forfaits .plan.plan-14 .plan-name {
+  font-size:28px;
+}
+#forfaits .plan.plan-14 .cost {
+  font-size:46px;
+}
+#forfaits .plan-14 .flag .best-offer {
+  margin-left:7px;
+  padding-left:8px;
+  border-left:1px solid rgba(255,255,255,.55);
+  letter-spacing:.8px;
+}
+@media(min-width:901px) {
+  #forfaits .plan.plan-14 .plan-name {
+    font-size:30px;
+  }
+  #forfaits .plan.plan-14 .cost {
+    font-size:50px;
   }
 }
 
@@ -864,7 +977,7 @@
       aria-label="Forfait 14 mois"
     >
 
-      <span class="flag">⚡ 2 MOIS OFFERTS</span>
+      <span class="flag">⚡ 2 MOIS OFFERTS<span class="best-offer">MEILLEURE OFFRE</span></span>
 
       <div>
         <h3 class="plan-name">Abonnement 14 mois</h3>
@@ -1453,32 +1566,71 @@
       ` V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} H${mx}`;
   }
 
+  // Petit éclair en zigzag partant de (x, y) dans la direction (dx, dy), toujours vers l'intérieur.
+  function bolt(x, y, dx, dy, len, jag) {
+    const px = -dy, py = dx; // perpendiculaire
+    const pts = [[x, y]];
+    const steps = 4;
+    for (let i = 1; i <= steps; i++) {
+      const t = (len * i) / steps;
+      const side = i === steps ? 0 : (i % 2 ? jag : -jag);
+      pts.push([x + dx * t + px * side, y + dy * t + py * side]);
+    }
+    return pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  }
+
   function draw(card, svg) {
     const w = card.clientWidth, h = card.clientHeight;
     if (!w || !h) return;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    const inset = 3, r = 13;
+    const inset = 4, r = 12;
     const d = roundedRect(inset, inset, w - inset * 2, h - inset * 2, r);
-    for (const cls of ['ct-base', 'ct-flow']) {
-      const p = el('path', { d, class: cls, pathLength: 100 });
-      svg.appendChild(p);
+    for (const cls of ['ct-base', 'ct-glow', 'ct-flow']) {
+      svg.appendChild(el('path', { d, class: cls, pathLength: 100 }));
     }
 
-    // Petites dérivations façon circuit imprimé, vers l'intérieur, terminées par un nœud.
+    // Dérivations façon circuit imprimé, vers l'intérieur, terminées par un nœud + étincelles.
     const stub = 14;
     const spots = [
-      [w * 0.22, inset, 0, 1],          // bord haut
-      [w - inset, h * 0.30, -1, 0],     // bord droit
-      [w * 0.72, h - inset, 0, -1],     // bord bas
-      [inset, h * 0.68, 1, 0]           // bord gauche
+      [w * 0.22, inset, 0, 1],
+      [w - inset, h * 0.30, -1, 0],
+      [w * 0.72, h - inset, 0, -1],
+      [inset, h * 0.68, 1, 0]
     ];
-    spots.forEach(([sx, sy, dx, dy]) => {
+    spots.forEach(([sx, sy, dx, dy], i) => {
       const ex = sx + dx * stub, ey = sy + dy * stub;
       svg.appendChild(el('line', { x1: sx, y1: sy, x2: ex, y2: ey, class: 'ct-base' }));
       svg.appendChild(el('circle', { cx: sx, cy: sy, r: 2.2, class: 'ct-node' }));
       svg.appendChild(el('circle', { cx: ex, cy: ey, r: 3, class: 'ct-node' }));
+
+      // Éclair principal depuis le nœud intérieur, prolongé vers l'intérieur.
+      const main = el('polyline', { points: bolt(ex, ey, dx, dy, 26, 4.5), class: 'ct-spark' });
+      main.style.setProperty('--d', `${(i * 0.55).toFixed(2)}s`);
+      svg.appendChild(main);
+      // Deux petites étincelles radiales de part et d'autre.
+      const px = -dy, py = dx;
+      [[0.7, 0.7], [0.7, -0.7]].forEach(([a, b], k) => {
+        const vx = dx * a + px * b, vy = dy * a + py * b;
+        const n = Math.hypot(vx, vy);
+        const sp = el('polyline', { points: bolt(ex, ey, vx / n, vy / n, 15, 3), class: 'ct-spark' });
+        sp.style.setProperty('--d', `${(i * 0.55 + 0.12 * (k + 1)).toFixed(2)}s`);
+        svg.appendChild(sp);
+      });
+    });
+
+    // Micro-étincelles ramifiées : courtes branches en zigzag partant du tracé vers l'intérieur.
+    const micros = [
+      [w * 0.62, inset, 0, 1],
+      [w - inset, h * 0.72, -1, 0],
+      [w * 0.30, h - inset, 0, -1],
+      [inset, h * 0.25, 1, 0]
+    ];
+    micros.forEach(([x, y, dx, dy], i) => {
+      const m = el('polyline', { points: bolt(x, y, dx * 0.8 - dy * 0.6, dy * 0.8 + dx * 0.6, 22, 3.5), class: 'ct-micro' });
+      m.style.setProperty('--d', `${(i * 0.7 + 0.3).toFixed(2)}s`);
+      svg.appendChild(m);
     });
   }
 
