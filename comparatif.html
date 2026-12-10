@@ -11,8 +11,14 @@
 <meta property="og:description" content="Comparez les forfaits ALL-IN TV de 3, 7 et 14 mois : prix total, prix par mois, économie jusqu’à 44,9 % et nombre de connexions, pour choisir la formule qui vous convient.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
-<!-- TODO : og:image doit devenir une URL absolue (https://votre-domaine/Logo_satellite_bleu_royal_ALL-IN_TV_.png) une fois le nom de domaine connu. -->
-<meta property="og:image" content="Logo_satellite_bleu_royal_ALL-IN_TV_.png">
+<link rel="canonical" href="https://allin-tv-mon-site.netlify.app/comparatif">
+<meta property="og:url" content="https://allin-tv-mon-site.netlify.app/comparatif">
+<meta property="og:site_name" content="ALL-IN TV">
+<meta property="og:image" content="https://allin-tv-mon-site.netlify.app/Logo_satellite_bleu_royal_ALL-IN_TV_.png">
+<meta property="og:image:alt" content="Logo ALL-IN TV">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -544,11 +550,11 @@
 
     </a>
 
-    <nav class="links">
+    <nav class="links" aria-label="Navigation principale">
 
       <a href="index.html">Forfaits</a>
 
-      <a href="comparatif.html" class="on">
+      <a href="comparatif.html" class="on" aria-current="page">
         Comparatif
       </a>
 
@@ -629,11 +635,11 @@
           <thead>
 
             <tr>
-              <th>Forfait</th>
-              <th>Prix total</th>
-              <th>Prix / mois</th>
-              <th>Économie</th>
-              <th>Connexions</th>
+              <th scope="col">Forfait</th>
+              <th scope="col">Prix total</th>
+              <th scope="col">Prix / mois</th>
+              <th scope="col">Économie</th>
+              <th scope="col">Connexions</th>
             </tr>
 
           </thead>
@@ -849,7 +855,7 @@
 
         <h3>Navigation</h3>
 
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Pied de page : navigation">
 
           <a href="index.html">
             Forfaits
@@ -878,7 +884,7 @@
 
         <h3>Assistance</h3>
 
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Pied de page : assistance">
 
           <a href="questions.html">
             Questions fréquentes
@@ -903,7 +909,7 @@
 
         <h3>Informations</h3>
 
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Pied de page : informations">
 
           <a href="index.html#forfaits">
             Nos forfaits
@@ -968,7 +974,7 @@
 html.tawk-preview-hidden #message-preview{display:none !important;}
 </style>
 <!--Start of Tawk.to Script (chat de support en direct, coin inférieur droit)-->
-<!-- TODO Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
+<!-- Note pour Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 /* Chat fermé au chargement : seule la bulle est visible, le visiteur clique pour ouvrir.

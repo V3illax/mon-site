@@ -11,8 +11,15 @@
 <meta property="og:description" content="Connectez-vous ou créez votre compte gratuitement pour consulter vos informations et le statut de votre abonnement ALL-IN TV.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
-<!-- TODO : og:image doit devenir une URL absolue (https://votre-domaine/Logo_satellite_bleu_royal_ALL-IN_TV_.png) une fois le nom de domaine connu. -->
-<meta property="og:image" content="Logo_satellite_bleu_royal_ALL-IN_TV_.png">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://allin-tv-mon-site.netlify.app/mon-compte">
+<meta property="og:url" content="https://allin-tv-mon-site.netlify.app/mon-compte">
+<meta property="og:site_name" content="ALL-IN TV">
+<meta property="og:image" content="https://allin-tv-mon-site.netlify.app/Logo_satellite_bleu_royal_ALL-IN_TV_.png">
+<meta property="og:image:alt" content="Logo ALL-IN TV">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -369,7 +376,7 @@ footer {
 
   <div class="nav-in">
 
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" aria-label="ALL-IN TV">
 
       <img
         src="Logo_satellite_bleu_royal_ALL-IN_TV_.png"
@@ -379,19 +386,19 @@ footer {
 
     </a>
 
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Navigation principale">
 
       <a href="index.html">Forfaits</a>
 
       <a href="comparatif.html">Comparatif</a>
 
-      <a href="guide-installation.html">Guide d'installation</a>
+      <a href="guide-installation.html">Guide d’installation</a>
 
       <a href="questions.html">Questions</a>
 
       <a href="contact.html">Contact</a>
 
-      <a href="mon-compte.html" class="active">Mon compte</a>
+      <a href="mon-compte.html" class="active" aria-current="page">Mon compte</a>
 
       <a href="index.html#forfaits" class="btn btn-accent">
         S’abonner
@@ -799,7 +806,7 @@ footer {
       clearMessage();
 
       if (!client) {
-        showMessage("La connexion Supabase n'est pas configurée.", "error");
+        showMessage("La connexion n'est pas encore configurée. Contactez ALL-IN TV.", "error");
         return;
       }
 
@@ -920,7 +927,7 @@ footer {
 html.tawk-preview-hidden #message-preview{display:none !important;}
 </style>
 <!--Start of Tawk.to Script (chat de support en direct, coin inférieur droit)-->
-<!-- TODO Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
+<!-- Note pour Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 /* Chat fermé au chargement : seule la bulle est visible, le visiteur clique pour ouvrir.
