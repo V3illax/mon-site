@@ -425,6 +425,102 @@
   padding-top: 0 !important;
 }
 
+/* ===================================
+   MOBILE : UNE CARTE PAR FORFAIT
+   (sous 700 px, plus de défilement horizontal)
+=================================== */
+
+@media(max-width:700px) {
+
+  .table-responsive {
+    overflow-x:visible;
+  }
+
+  .comparison-table {
+    display:block;
+    min-width:0;
+  }
+
+  .comparison-table thead {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+  }
+
+  .comparison-table tbody {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:14px;
+  }
+
+  .comparison-table tbody tr {
+    display:block;
+    overflow:hidden;
+    border:1px solid rgba(75,145,255,.22);
+    border-radius:13px;
+    background:rgba(11,29,51,.55);
+  }
+
+  .comparison-table tbody tr.featured-row {
+    border-color:rgba(65,145,255,.5);
+    box-shadow:0 0 0 1px rgba(40,123,255,.18),0 0 24px rgba(40,123,255,.12);
+  }
+
+  .comparison-table tbody td,
+  .comparison-table tbody .plan-name-cell {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px 16px !important;
+    border-bottom:1px solid rgba(112,153,201,.12);
+    text-align:right;
+    white-space:normal;
+  }
+
+  .comparison-table tbody td::before {
+    content:attr(data-label);
+    flex-shrink:0;
+    color:#8faed3;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-align:left;
+    text-transform:uppercase;
+  }
+
+  /* EN-TÊTE DE LA CARTE : NOM DU FORFAIT */
+
+  .comparison-table tbody td.plan-name-cell {
+    display:block;
+    padding:14px 16px !important;
+    background:#0d2039;
+    text-align:left;
+  }
+
+  .comparison-table tbody td.plan-name-cell::before {
+    content:none;
+  }
+
+  .comparison-table tbody .plan-title {
+    font-size:16px;
+  }
+
+  .comparison-table tbody td:last-child {
+    border-bottom:none;
+  }
+
+  .comparison-table .featured-row td {
+    border-top:none;
+  }
+
+}
+
+
 </style>
 </head>
 
@@ -548,7 +644,7 @@
 
             <tr>
 
-              <td class="plan-name-cell">
+              <td class="plan-name-cell" data-label="Forfait">
 
                 <span class="plan-title">
                   3 mois
@@ -560,17 +656,17 @@
 
               </td>
 
-              <td class="price-cell">70 $</td>
+              <td class="price-cell" data-label="Prix total">70 $</td>
 
-              <td class="month-cell">23,33 $</td>
+              <td class="month-cell" data-label="Prix / mois">23,33 $</td>
 
-              <td>
+              <td data-label="Économie">
                 <span style="color:#8298b5;font-size:12px;">
                   Prix de base
                 </span>
               </td>
 
-              <td>
+              <td data-label="Connexions">
                 <span class="connection-number">1</span>
               </td>
 
@@ -581,7 +677,7 @@
 
             <tr>
 
-              <td class="plan-name-cell">
+              <td class="plan-name-cell" data-label="Forfait">
 
                 <span class="plan-title">
                   7 mois
@@ -593,15 +689,15 @@
 
               </td>
 
-              <td class="price-cell">100 $</td>
+              <td class="price-cell" data-label="Prix total">100 $</td>
 
-              <td class="month-cell">14,29 $</td>
+              <td class="month-cell" data-label="Prix / mois">14,29 $</td>
 
-              <td>
+              <td data-label="Économie">
                 <span class="saving">38,8 %</span>
               </td>
 
-              <td>
+              <td data-label="Connexions">
                 <span class="connection-number">1</span>
               </td>
 
@@ -612,7 +708,7 @@
 
             <tr class="featured-row">
 
-              <td class="plan-name-cell">
+              <td class="plan-name-cell" data-label="Forfait">
 
                 <span class="plan-title">
                   14 mois
@@ -624,15 +720,15 @@
 
               </td>
 
-              <td class="price-cell">180 $</td>
+              <td class="price-cell" data-label="Prix total">180 $</td>
 
-              <td class="month-cell">12,86 $</td>
+              <td class="month-cell" data-label="Prix / mois">12,86 $</td>
 
-              <td>
+              <td data-label="Économie">
                 <span class="saving">44,9 %</span>
               </td>
 
-              <td>
+              <td data-label="Connexions">
                 <span class="connection-number">1 à 3</span>
               </td>
 
