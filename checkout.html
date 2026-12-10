@@ -1014,10 +1014,30 @@ updateCheckout();
 
 </script>
 
+<style>/* Tawk.to : masque l’aperçu de message (bulle de bienvenue) au chargement, tant que le visiteur n’a pas ouvert le chat. La bulle elle-même (#min-widget) n’est pas touchée. */
+html.tawk-preview-hidden #message-preview{display:none !important;}
+</style>
 <!--Start of Tawk.to Script (chat de support en direct, coin inférieur droit)-->
 <!-- TODO Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+/* Chat fermé au chargement : seule la bulle est visible, le visiteur clique pour ouvrir.
+   Si le visiteur a lui-même ouvert le chat, on ne le referme pas en changeant de page (sessionStorage). */
+(function(){
+  var previousOnLoad=Tawk_API.onLoad;
+  var opened=function(){ try{ return sessionStorage.getItem('tawk_user_opened')==='1'; }catch(e){ return false; } };
+  Tawk_API.onLoad=function(){
+    if(typeof previousOnLoad==='function'){ previousOnLoad.apply(this,arguments); }
+    if(!opened()){
+      try{ Tawk_API.minimize(); }catch(e){}
+      document.documentElement.classList.add('tawk-preview-hidden');
+    }
+  };
+  Tawk_API.onChatMaximized=function(){
+    try{ sessionStorage.setItem('tawk_user_opened','1'); }catch(e){}
+    document.documentElement.classList.remove('tawk-preview-hidden');
+  };
+})();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
