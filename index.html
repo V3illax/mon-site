@@ -536,6 +536,19 @@
   }
 }
 
+
+/* ACCUEIL - SECTION « UN SEUL SERVICE, CHOISISSEZ VOTRE DURÉE » PLUS LARGE SUR DESKTOP
+   Les cartes de forfaits (grille 2 x 2) passent de 900 px à 1200 px maximum.
+   Plafond : 100vw - 240px (jamais moins que les 900 px d'origine), pour garder au moins ~110 px libres à droite
+   (widget de chat Tawk.to en bas à droite). Ne s'applique qu'au-dessus de 900 px :
+   tablette et mobile inchangés. Le paragraphe d'intro (.hero .lead) garde sa largeur lisible. */
+@media(min-width:901px) {
+  #forfaits .plans,
+  #forfaits .fine {
+    max-width:clamp(900px, calc(100vw - 240px), 1200px) !important;
+  }
+}
+
 </style>
 </head>
 <body>
