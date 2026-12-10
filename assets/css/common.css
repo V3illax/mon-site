@@ -14,8 +14,8 @@ header.nav {
   position:relative;
   z-index:100;
   width:100%;
-  height:64px !important;
-  min-height:64px !important;
+  height:76px !important;
+  min-height:76px !important;
   padding:0 !important;
   background:linear-gradient(180deg,#03101f,#030c18);
   border-bottom:1px solid rgba(40,123,255,.15);
@@ -25,8 +25,8 @@ header.nav {
 header.nav .nav-in {
   width:100%;
   max-width:1200px;
-  height:64px !important;
-  min-height:64px !important;
+  height:76px !important;
+  min-height:76px !important;
   margin:0 auto;
   padding:0 18px !important;
   display:flex !important;
@@ -57,12 +57,12 @@ header.nav .links,
 header.nav .nav-links {
   display:flex !important;
   flex:1;
-  height:64px !important;
+  height:76px !important;
   flex-direction:row !important;
   align-items:center !important;
   justify-content:flex-end !important;
   flex-wrap:nowrap !important;
-  gap:22px !important;
+  gap:34px !important;
 }
 
 header.nav .links a,
@@ -71,10 +71,10 @@ header.nav .nav-links a {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  height:42px;
+  height:48px;
   color:#d7deea;
   font-family:'Inter',sans-serif;
-  font-size:13px;
+  font-size:16px;
   font-weight:600;
   line-height:1;
   text-decoration:none;
@@ -113,14 +113,14 @@ header.nav .nav-links a.account-link {
 
 header.nav .links a.btn-accent,
 header.nav .nav-links a.btn-accent {
-  width:92px;
-  height:42px;
-  min-height:42px;
+  width:116px;
+  height:46px;
+  min-height:46px;
   padding:0;
   border-radius:9px;
   background:linear-gradient(180deg,#3f93ff,#287bff);
   color:#ffffff;
-  font-size:12px;
+  font-size:15px;
   font-weight:700;
   border:1px solid rgba(120,180,255,.45);
   box-shadow:0 8px 18px rgba(40,123,255,.20);
@@ -135,8 +135,10 @@ header.nav .nav-links a.btn-accent:hover {
 
 
 /* ---------- Navigation : tablette (menu empilé) ----------
-   Sans cette règle, les 7 liens dépassent de l'écran entre 701 et 900 px. */
-@media(max-width:900px) {
+   Avec les liens agrandis, les 7 éléments ne tiennent plus sur une ligne
+   sous ~1080 px : le logo passe au-dessus et les liens se répartissent
+   sur une ou deux lignes centrées. */
+@media(max-width:1080px) {
 
   header.nav {
     height:auto !important;
@@ -158,7 +160,7 @@ header.nav .nav-links a.btn-accent:hover {
     height:auto !important;
     flex-wrap:wrap !important;
     justify-content:center !important;
-    gap:4px 13px !important;
+    gap:8px 28px !important;
   }
 
 }
@@ -175,10 +177,15 @@ header.nav .nav-links a.btn-accent:hover {
     height:42px !important;
   }
 
+  header.nav .links,
+  header.nav .nav-links {
+    gap:6px 16px !important;
+  }
+
   header.nav .links a,
   header.nav .nav-links a {
-    height:30px;
-    font-size:11px;
+    height:34px;
+    font-size:13px;
   }
 
   header.nav .links a.on::after,
@@ -188,9 +195,10 @@ header.nav .nav-links a.btn-accent:hover {
 
   header.nav .links a.btn-accent,
   header.nav .nav-links a.btn-accent {
-    width:82px;
-    height:32px;
-    min-height:32px;
+    width:98px;
+    height:38px;
+    min-height:38px;
+    font-size:13px;
   }
 
 }
