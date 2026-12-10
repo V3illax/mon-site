@@ -11,8 +11,14 @@
 <meta property="og:description" content="Réponses aux questions fréquentes sur ALL-IN TV : fonctionnement de l’essai gratuit, renouvellement du forfait, modes de paiement et remboursement.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
-<!-- TODO : og:image doit devenir une URL absolue (https://votre-domaine/Logo_satellite_bleu_royal_ALL-IN_TV_.png) une fois le nom de domaine connu. -->
-<meta property="og:image" content="Logo_satellite_bleu_royal_ALL-IN_TV_.png">
+<link rel="canonical" href="https://allin-tv-mon-site.netlify.app/questions">
+<meta property="og:url" content="https://allin-tv-mon-site.netlify.app/questions">
+<meta property="og:site_name" content="ALL-IN TV">
+<meta property="og:image" content="https://allin-tv-mon-site.netlify.app/Logo_satellite_bleu_royal_ALL-IN_TV_.png">
+<meta property="og:image:alt" content="Logo ALL-IN TV">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -76,13 +82,36 @@
   content:"−";
 }
 
-.faq details p {
+.faq details .faq-a {
   margin:16px 0 0;
   padding-top:15px;
   border-top:1px solid rgba(112,153,201,.18);
   color:#a3b5ce;
   font-size:13px;
   line-height:1.8;
+}
+
+.faq .faq-a p {
+  margin:0 0 10px;
+}
+
+.faq .faq-a ol,
+.faq .faq-a ul {
+  margin:0 0 10px;
+  padding-left:22px;
+}
+
+.faq .faq-a li {
+  margin:0 0 4px;
+}
+
+.faq .faq-a strong {
+  color:#dbe7f8;
+  font-weight:700;
+}
+
+.faq .faq-a > :last-child {
+  margin-bottom:0;
 }
 
 /* =========================================
@@ -159,7 +188,7 @@
 
     </a>
 
-    <nav class="links">
+    <nav class="links" aria-label="Navigation principale">
 
       <a href="index.html">
         Forfaits
@@ -173,7 +202,7 @@
         Guide d’installation
       </a>
 
-      <a href="questions.html" class="on">
+      <a href="questions.html" class="on" aria-current="page">
         Questions
       </a>
 
@@ -232,26 +261,25 @@
           Question 1 : comment fonctionne l’essai gratuit ?
         </summary>
 
-        <p>
-
-Notre essai gratuit vous permet de découvrir ALL-IN TV pendant 24 heures, sans frais et sans aucun engagement.
-
-Voici comment procéder :
-
-1. **Contactez-nous sur WhatsApp** pour demander votre essai gratuit.
-2. **Recevez vos identifiants de connexion** ainsi que les instructions d’installation.
-3. **Installez l’application compatible** sur votre appareil (Smart TV, Android TV, Fire TV, etc.).
-4. **Profitez de 24 heures d’accès complet** pour découvrir nos chaînes et nos contenus.
-
-**À savoir :**
-- 100 % gratuit.
-- Aucune carte bancaire demandée.
-- Aucun engagement ni obligation d’achat.
-- Un seul essai gratuit par foyer.
-- Essai valable sur un seul appareil.
-
-À vous de tester et de vous faire votre propre avis !]
-        </p>
+        <div class="faq-a">
+          <p>Notre essai gratuit vous permet de découvrir ALL-IN TV pendant 24 heures, sans frais et sans aucun engagement.</p>
+          <p>Voici comment procéder :</p>
+          <ol>
+            <li><strong>Contactez-nous sur WhatsApp</strong> pour demander votre essai gratuit.</li>
+            <li><strong>Recevez vos identifiants de connexion</strong> ainsi que les instructions d’installation.</li>
+            <li><strong>Installez l’application compatible</strong> sur votre appareil (Smart TV, Android TV, Fire TV, etc.).</li>
+            <li><strong>Profitez de 24 heures d’accès complet</strong> pour découvrir nos chaînes et nos contenus.</li>
+          </ol>
+          <p><strong>À savoir :</strong></p>
+          <ul>
+            <li>100 % gratuit.</li>
+            <li>Aucune carte bancaire demandée.</li>
+            <li>Aucun engagement ni obligation d’achat.</li>
+            <li>Un seul essai gratuit par foyer.</li>
+            <li>Essai valable sur un seul appareil.</li>
+          </ul>
+          <p>À vous de tester et de vous faire votre propre avis !</p>
+        </div>
 
       </details>
 
@@ -264,19 +292,17 @@ Voici comment procéder :
           Question 2 : comment renouveler mon forfait ?
         </summary>
 
-        <p>
-
-Le renouvellement de votre forfait ALL-IN TV est simple et rapide !
-
-1. **Contactez-nous sur WhatsApp** avant la date d'expiration de votre abonnement.
-2. **Indiquez-nous votre souhait de renouveler** ainsi que la durée souhaitée (3, 7 ou 14 mois).
-3. **Effectuez le paiement** selon les instructions qui vous seront communiquées.
-4. **Votre abonnement sera renouvelé** afin que vous puissiez continuer à profiter de votre service sans interruption.
-
-Vous pouvez également nous contacter à tout moment pour obtenir de l'aide concernant votre renouvellement.
-
-**Pensez à renouveler avant l'expiration de votre forfait pour éviter toute interruption de service !**
-        </p>
+        <div class="faq-a">
+          <p>Renouveler votre forfait ALL-IN TV est simple et rapide.</p>
+          <ol>
+            <li><strong>Contactez-nous sur WhatsApp</strong> avant la date d’expiration de votre abonnement.</li>
+            <li><strong>Indiquez la durée souhaitée</strong> : 3, 7 ou 14 mois.</li>
+            <li><strong>Effectuez le paiement</strong> selon les instructions que nous vous communiquerons.</li>
+            <li><strong>Votre abonnement est renouvelé</strong> : vous continuez à profiter du service sans interruption.</li>
+          </ol>
+          <p>Besoin d’aide pour votre renouvellement ? Contactez-nous à tout moment.</p>
+          <p><strong>Renouvelez avant l’expiration de votre forfait pour éviter toute interruption de service !</strong></p>
+        </div>
 
       </details>
 
@@ -289,21 +315,18 @@ Vous pouvez également nous contacter à tout moment pour obtenir de l'aide conc
           Question 3 : quels modes de paiement acceptez-vous ?
         </summary>
 
-        <p>
-
-Pour régler votre abonnement ALL-IN TV, nous proposons un paiement simple et sécurisé par **virement Interac**.
-
-Voici comment procéder :
-
-1. Choisissez le forfait qui vous convient.
-2. Contactez-nous pour recevoir les instructions de paiement.
-3. Effectuez votre virement Interac en suivant les informations fournies.
-4. Une fois le paiement confirmé, vos identifiants ou le renouvellement de votre abonnement vous seront communiqués.
-
-Pour toute question concernant le paiement, notre équipe reste disponible sur WhatsApp.
-
-**Aucun paiement automatique ni prélèvement récurrent : vous gardez le contrôle de votre abonnement !**
-        </p>
+        <div class="faq-a">
+          <p>Pour régler votre abonnement ALL-IN TV, nous proposons un paiement simple et sécurisé par <strong>virement Interac</strong>.</p>
+          <p>Voici comment procéder :</p>
+          <ol>
+            <li>Choisissez le forfait qui vous convient.</li>
+            <li>Contactez-nous pour recevoir les instructions de paiement.</li>
+            <li>Effectuez votre virement Interac en suivant les informations fournies.</li>
+            <li>Une fois le paiement confirmé, vos identifiants ou le renouvellement de votre abonnement vous seront communiqués.</li>
+          </ol>
+          <p>Pour toute question concernant le paiement, notre équipe reste disponible sur WhatsApp.</p>
+          <p><strong>Aucun paiement automatique ni prélèvement récurrent : vous gardez le contrôle de votre abonnement !</strong></p>
+        </div>
 
       </details>
 
@@ -316,22 +339,18 @@ Pour toute question concernant le paiement, notre équipe reste disponible sur W
           Question 4 : puis-je être remboursé ?
         </summary>
 
-        <p>
-
-Chez **ALL-IN TV**, nous souhaitons que chaque client puisse découvrir notre service avant de s'abonner.
-
-C'est pourquoi nous proposons un **essai gratuit de 24 heures**, qui vous permet de tester le service avant tout achat.
-
-**Conditions de remboursement :**
-
-- L'essai gratuit vous permet de vérifier que le service répond à vos attentes.
-- Une fois le paiement effectué et l'abonnement activé, aucun remboursement ne sera accordé.
-- Nous vous recommandons de profiter de l'essai gratuit avant de choisir votre forfait.
-
-**Besoin d'aide ?**
-
-Notre équipe reste disponible pour répondre à vos questions et vous accompagner en cas de problème technique.
-        </p>
+        <div class="faq-a">
+          <p>Chez <strong>ALL-IN TV</strong>, nous souhaitons que chaque client puisse découvrir notre service avant de s’abonner.</p>
+          <p>C’est pourquoi nous proposons un <strong>essai gratuit de 24 heures</strong>, qui vous permet de tester le service avant tout achat.</p>
+          <p><strong>Conditions de remboursement :</strong></p>
+          <ul>
+            <li>L’essai gratuit vous permet de vérifier que le service répond à vos attentes.</li>
+            <li>Une fois le paiement effectué et l’abonnement activé, aucun remboursement ne sera accordé.</li>
+            <li>Nous vous recommandons de profiter de l’essai gratuit avant de choisir votre forfait.</li>
+          </ul>
+          <p><strong>Besoin d’aide ?</strong></p>
+          <p>Notre équipe reste disponible pour répondre à vos questions et vous accompagner en cas de problème technique.</p>
+        </div>
 
       </details>
 
@@ -375,7 +394,7 @@ Notre équipe reste disponible pour répondre à vos questions et vous accompagn
 
         <h3>Navigation</h3>
 
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Pied de page : navigation">
 
           <a href="index.html">
             Forfaits
@@ -404,7 +423,7 @@ Notre équipe reste disponible pour répondre à vos questions et vous accompagn
 
         <h3>Assistance</h3>
 
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Pied de page : assistance">
 
           <a href="questions.html">
             Questions fréquentes
@@ -429,7 +448,7 @@ Notre équipe reste disponible pour répondre à vos questions et vous accompagn
 
         <h3>Informations</h3>
 
-        <nav class="footer-links">
+        <nav class="footer-links" aria-label="Pied de page : informations">
 
           <a href="index.html#forfaits">
             Nos forfaits
@@ -492,7 +511,7 @@ Notre équipe reste disponible pour répondre à vos questions et vous accompagn
 html.tawk-preview-hidden #message-preview{display:none !important;}
 </style>
 <!--Start of Tawk.to Script (chat de support en direct, coin inférieur droit)-->
-<!-- TODO Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
+<!-- Note pour Marc : couleur du widget = bleu ALL-IN TV #287BFF (variable --accent de style.css). Tawk.to ne permet pas de changer la couleur par ce script ni par CSS (le chat est dans une iframe) : la régler dans les paramètres d’apparence du widget sur tawk.to. -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 /* Chat fermé au chargement : seule la bulle est visible, le visiteur clique pour ouvrir.
