@@ -1,6 +1,8 @@
 /* =========================================================
    ALL-IN TV - common.css
    Règles partagées entre plusieurs pages (en-tête de navigation).
+   .links / a.on (la plupart des pages) et .nav-links / a.active (mon-compte.html)
+   partagent les mêmes règles.
    Chargé APRÈS style.css et AVANT le <style> propre à chaque page.
    Les variantes propres à une page (ex. contact.html, mon-compte.html,
    guide-installation.html) restent dans la page.
@@ -51,7 +53,8 @@ header.nav .nav-logo {
   object-position:left center;
 }
 
-header.nav .links {
+header.nav .links,
+header.nav .nav-links {
   display:flex !important;
   flex:1;
   height:64px !important;
@@ -62,7 +65,8 @@ header.nav .links {
   gap:22px !important;
 }
 
-header.nav .links a {
+header.nav .links a,
+header.nav .nav-links a {
   position:relative;
   display:inline-flex;
   align-items:center;
@@ -78,15 +82,18 @@ header.nav .links a {
   transition:color .2s ease;
 }
 
-header.nav .links a:hover {
+header.nav .links a:hover,
+header.nav .nav-links a:hover {
   color:#ffffff;
 }
 
-header.nav .links a.on {
+header.nav .links a.on,
+header.nav .nav-links a.active {
   color:#ffffff;
 }
 
-header.nav .links a.on::after {
+header.nav .links a.on::after,
+header.nav .nav-links a.active::after {
   content:"";
   position:absolute;
   left:0;
@@ -98,12 +105,14 @@ header.nav .links a.on::after {
   box-shadow:0 0 10px rgba(40,123,255,.55);
 }
 
-header.nav .links a.account-link {
+header.nav .links a.account-link,
+header.nav .nav-links a.account-link {
   color:#65A9FF;
   font-weight:700;
 }
 
-header.nav .links a.btn-accent {
+header.nav .links a.btn-accent,
+header.nav .nav-links a.btn-accent {
   width:92px;
   height:42px;
   min-height:42px;
@@ -118,7 +127,8 @@ header.nav .links a.btn-accent {
   box-sizing:border-box;
 }
 
-header.nav .links a.btn-accent:hover {
+header.nav .links a.btn-accent:hover,
+header.nav .nav-links a.btn-accent:hover {
   background:linear-gradient(180deg,#5aa4ff,#3489ff);
   transform:translateY(-1px);
 }
@@ -150,7 +160,8 @@ header.nav .links a.btn-accent:hover {
     height:42px !important;
   }
 
-  header.nav .links {
+  header.nav .links,
+  header.nav .nav-links {
     width:100%;
     height:auto !important;
     flex-wrap:wrap !important;
@@ -158,16 +169,19 @@ header.nav .links a.btn-accent:hover {
     gap:4px 13px !important;
   }
 
-  header.nav .links a {
+  header.nav .links a,
+  header.nav .nav-links a {
     height:30px;
     font-size:11px;
   }
 
-  header.nav .links a.on::after {
+  header.nav .links a.on::after,
+  header.nav .nav-links a.active::after {
     height:2px;
   }
 
-  header.nav .links a.btn-accent {
+  header.nav .links a.btn-accent,
+  header.nav .nav-links a.btn-accent {
     width:82px;
     height:32px;
     min-height:32px;

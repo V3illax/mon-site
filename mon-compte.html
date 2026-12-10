@@ -36,73 +36,6 @@ body {
   min-height: 100vh;
 }
 
-header.nav .nav-links {
-  display:flex !important;
-  flex:1;
-  height:64px !important;
-  flex-direction:row !important;
-  align-items:center !important;
-  justify-content:flex-end !important;
-  flex-wrap:nowrap !important;
-  gap:22px !important;
-}
-
-header.nav .nav-links a {
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  height:42px;
-  color:#d7deea;
-  font-family:'Inter',sans-serif;
-  font-size:13px;
-  font-weight:600;
-  line-height:1;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:color .2s ease;
-}
-
-header.nav .nav-links a:hover {
-  color:#ffffff;
-}
-
-header.nav .nav-links a.active {
-  color:#ffffff;
-}
-
-header.nav .nav-links a.active::after {
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:0;
-  width:100%;
-  height:3px;
-  border-radius:10px;
-  background:#287BFF;
-  box-shadow:0 0 10px rgba(40,123,255,.55);
-}
-
-header.nav .nav-links a.btn-accent {
-  width:92px;
-  height:42px;
-  min-height:42px;
-  padding:0;
-  border-radius:9px;
-  background:linear-gradient(180deg,#3f93ff,#287bff);
-  color:#ffffff;
-  font-size:12px;
-  font-weight:700;
-  border:1px solid rgba(120,180,255,.45);
-  box-shadow:0 8px 18px rgba(40,123,255,.20);
-  box-sizing:border-box;
-}
-
-header.nav .nav-links a.btn-accent:hover {
-  background:linear-gradient(180deg,#5aa4ff,#3489ff);
-  transform:translateY(-1px);
-}
-
 /* =========================================
    ESPACE CLIENT
 ========================================= */
@@ -397,29 +330,6 @@ footer {
 ========================================= */
 
 @media(max-width:700px) {
-
-  header.nav .nav-links {
-    width:100%;
-    height:auto !important;
-    flex-wrap:wrap !important;
-    justify-content:center !important;
-    gap:4px 13px !important;
-  }
-
-  header.nav .nav-links a {
-    height:30px;
-    font-size:11px;
-  }
-
-  header.nav .nav-links a.active::after {
-    height:2px;
-  }
-
-  header.nav .nav-links a.btn-accent {
-    width:82px;
-    height:32px;
-    min-height:32px;
-  }
 
   .main {
     margin:40px auto;
